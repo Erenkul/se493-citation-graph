@@ -62,6 +62,11 @@
 <div id="top" class="panel">
   <h1>Citation Graph</h1>
   <div class="sub" id="stats"></div>
+  <div class="row" style="margin:0 0 10px">Colour by
+    <select id="mode" style="flex:1;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:#0f1219;color:var(--text);font:inherit">
+      <option value="method">Modelling approach (ABM, digital twin…)</option>
+      <option value="model">Epidemic model (SIR, SEIR…)</option>
+    </select></div>
   <input type="search" id="q" placeholder="Search title or DOI…">
   <div class="row">Gray refs cited by ≥ <input type="range" id="min" min="1" max="10" value="1"><b id="minv">1</b></div>
   <div class="row">
@@ -84,7 +89,13 @@
   const P = new URLSearchParams(location.search);
   const EXPORT = P.has("export");
   const D = window.CITATION_DATA;
-  const COLORS = D.colors;
+  // two independent colourings: the modelling approach, or the epidemic model (an ABM can also be SEIR)
+  const PALETTES = { method: D.colors, model: D.modelColors };
+  const MODE_NAMES = { method: "modelling approach", model: "epidemic model (SIR / SEIR)" };
+  let mode = P.get("color") === "model" ? "model" : "method";
+  let COLORS = PALETTES[mode];
+  const cat = n => n[mode];
+  const catColor = n => COLORS[cat(n)];
   const EXT_FILL = "rgba(160,165,178,0.5)";
   const nodes = D.nodes.map(n => ({ ...n }));
   const links = D.links.map(l => ({ ...l }));
@@ -96,7 +107,7 @@
   // radius: by distinct citations from our reviewed set
   nodes.forEach(n => {
     n.r = n.kind === "key" ? 8 + 4 * Math.sqrt(n.c) : (n.c === 1 ? 2.4 : 2 + 4.4 * Math.sqrt(n.c));
-    n.color = n.kind === "key" ? COLORS[n.method] : `rgba(170,176,192,${Math.min(0.8, 0.38 + 0.05 * n.c)})`;
+    n.color = n.kind === "key" ? null : `rgba(170,176,192,${Math.min(0.8, 0.38 + 0.05 * n.c)})`;
   });
 
   // ---------- state ----------
@@ -106,8 +117,8 @@
   const hiddenMethods = new Set();
   let selected = null, hovered = null, query = "";
 
-  const visible = n => n.kind === "key" ? !hiddenMethods.has(n.method) : n.c >= minCite &&
-      n.citedBy.some(s => !hiddenMethods.has(byId[s].method));
+  const visible = n => n.kind === "key" ? !hiddenMethods.has(cat(n)) : n.c >= minCite &&
+      n.citedBy.some(s => !hiddenMethods.has(cat(byId[s])));
   const linkVisible = l => visible(l.source) && visible(l.target);
 
   // ---------- canvas ----------
@@ -135,13 +146,13 @@
 
   const sim = d3.forceSimulation(nodes)
     .force("link", d3.forceLink(links).id(d => d.id)
-      .distance(l => l.target.kind === "key" ? 90 : (l.target.c > 1 ? 60 + l.target.r : 22 + l.source.r))
+      .distance(l => l.target.kind === "key" ? 140 : (l.target.c > 1 ? 95 + l.target.r : 32 + l.source.r))
       .strength(l => l.target.kind === "ext" && l.target.c === 1 ? 0.9 : 0.25))
-    .force("charge", d3.forceManyBody().strength(n => n.kind === "key" ? -150 : (n.c > 1 ? -30 - 5 * n.c : -5))
-      .distanceMax(600).theta(0.9))
-    .force("collide", d3.forceCollide(n => n.r + (n.kind === "key" ? 3 : 0.6)).iterations(1))
-    .force("x", d3.forceX(0).strength(0.06))
-    .force("y", d3.forceY(0).strength(0.06))
+    .force("charge", d3.forceManyBody().strength(n => n.kind === "key" ? -300 : (n.c > 1 ? -70 - 7 * n.c : -9))
+      .distanceMax(900).theta(0.9))
+    .force("collide", d3.forceCollide(n => n.r + (n.kind === "key" ? 9 : (n.c > 1 ? 4 : 1.2))).iterations(2))
+    .force("x", d3.forceX(0).strength(0.045))
+    .force("y", d3.forceY(0).strength(0.045))
     .stop();
 
   const WARM = EXPORT ? 700 : 260;
@@ -181,10 +192,10 @@
       let a = t.kind === "key" ? 0.55 : (t.c > 1 ? 0.22 : 0.12);
       if (nb) a = on ? 0.85 : 0.03;
       if (anyQuery && !nb) a *= 0.35;
-      ctx.strokeStyle = hexA(COLORS[s.method], a);
+      ctx.strokeStyle = hexA(catColor(s), a);
       ctx.lineWidth = (on ? 1.4 : (t.kind === "key" ? 1.1 : 0.6)) / Math.sqrt(T.k);
       ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(t.x, t.y); ctx.stroke();
-      if ((showArrows || on) && (T.k > 0.9 || on)) arrow(s, t, hexA(COLORS[s.method], Math.min(1, a + 0.2)));
+      if ((showArrows || on) && (T.k > 0.9 || on)) arrow(s, t, hexA(catColor(s), Math.min(1, a + 0.2)));
     }
 
     // nodes: gray first, then coloured
@@ -196,7 +207,7 @@
         if (anyQuery && !matches(n) && !nb) alpha = 0.15;
         ctx.globalAlpha = alpha;
         ctx.beginPath(); ctx.arc(n.x, n.y, RR(n), 0, 2 * Math.PI);
-        ctx.fillStyle = n.color; ctx.fill();
+        ctx.fillStyle = n.kind === "key" ? catColor(n) : n.color; ctx.fill();
         if (n.kind === "ext" && n.c >= 5) { ctx.lineWidth = 1.2 / Math.sqrt(T.k); ctx.strokeStyle = "rgba(225,230,240,.55)"; ctx.stroke(); }
         if (n.kind === "key") {
           ctx.lineWidth = 1.2 / Math.sqrt(T.k); ctx.strokeStyle = "rgba(11,13,18,.9)"; ctx.stroke();
@@ -229,7 +240,7 @@
         boxes.push(b);
         ctx.lineWidth = 4;
         ctx.strokeStyle = "rgba(11,13,18,.95)"; ctx.strokeText(txt, sx, y);
-        ctx.fillStyle = n.kind === "key" ? COLORS[n.method] : "#e6e8ee"; ctx.fillText(txt, sx, y);
+        ctx.fillStyle = n.kind === "key" ? catColor(n) : "#e6e8ee"; ctx.fillText(txt, sx, y);
       }
     }
   }
@@ -279,7 +290,7 @@
       tip.style.display = "block";
       tip.style.left = Math.min(e.clientX + 14, innerWidth - 380) + "px";
       tip.style.top = (e.clientY + 14) + "px";
-      tip.innerHTML = `<b>${esc(n.title)}</b><div class="c">${n.kind === "key" ? esc(n.method) + (n.year ? " · " + n.year : "") : "External reference"} · cited by ${n.c} reviewed paper${n.c === 1 ? "" : "s"}${n.kind === "key" ? " · cites " + n.refs : ""}</div>`;
+      tip.innerHTML = `<b>${esc(n.title)}</b><div class="c">${n.kind === "key" ? esc(n.method) + " · " + esc(n.model) + (n.year ? " · " + n.year : "") : "External reference"} · cited by ${n.c} reviewed paper${n.c === 1 ? "" : "s"}${n.kind === "key" ? " · cites " + n.refs : ""}</div>`;
     } else tip.style.display = "none";
   });
   canvas.addEventListener("mouseleave", () => { hovered = null; tip.style.display = "none"; draw(); });
@@ -290,18 +301,18 @@
   function select(n) {
     selected = n || null;
     if (!n) { info.style.display = "none"; draw(); return; }
-    const col = n.kind === "key" ? COLORS[n.method] : "#9aa1b2";
+    const col = n.kind === "key" ? catColor(n) : "#9aa1b2";
     const citing = n.citedBy.map(i => byId[i]);
     const cites = out.get(n.id).map(i => byId[i]).sort((a, b) => b.c - a.c);
     info.innerHTML = `
       <h2>${esc(n.title)}</h2>
-      <div class="meta"><span class="tag" style="background:${col}">${esc(n.kind === "key" ? n.method : "External reference")}</span>
+      <div class="meta">${n.kind === "key" ? `<span class="tag" style="background:${PALETTES.method[n.method]}">${esc(n.method)}</span> <span class="tag" style="background:${PALETTES.model[n.model]}">${esc(n.model)}</span>` : `<span class="tag" style="background:${col}">External reference</span>`}
       ${n.year ? " · " + n.year : ""} ${n.doi ? ` · <a href="https://doi.org/${esc(n.doi)}" target="_blank">${esc(n.doi)}</a>` : ""}</div>
       ${n.na ? `<div class="meta">Reference list was not accessible.</div>` : ""}
       <div class="meta"><b>Cited by ${citing.length}</b> reviewed paper${citing.length === 1 ? "" : "s"}</div>
-      <ul>${citing.map(c => `<li data-id="${c.id}" style="color:${COLORS[c.method]}">${esc(short(c.title, 90))}</li>`).join("")}</ul>
+      <ul>${citing.map(c => `<li data-id="${c.id}" style="color:${catColor(c)}">${esc(short(c.title, 90))}</li>`).join("")}</ul>
       ${n.kind === "key" ? `<div class="meta" style="margin-top:10px"><b>Cites ${cites.length}</b> references (most-cited first)</div>
-      <ul>${cites.slice(0, 40).map(c => `<li data-id="${c.id}" style="color:${c.kind === "key" ? COLORS[c.method] : "#c8ccd6"}">${esc(short(c.title, 90))} <span style="color:#9aa1b2">(${c.c})</span></li>`).join("")}</ul>` : ""}`;
+      <ul>${cites.slice(0, 40).map(c => `<li data-id="${c.id}" style="color:${c.kind === "key" ? catColor(c) : "#c8ccd6"}">${esc(short(c.title, 90))} <span style="color:#9aa1b2">(${c.c})</span></li>`).join("")}</ul>` : ""}`;
     info.style.display = "block";
     info.querySelectorAll("li").forEach(li => li.onclick = () => { const m = byId[+li.dataset.id]; select(m); centerOn(m); });
     draw();
@@ -317,13 +328,13 @@
   const legend = document.getElementById("legend");
   function renderLegend() {
     const counts = {};
-    keys.forEach(n => counts[n.method] = (counts[n.method] || 0) + 1);
+    keys.forEach(n => counts[cat(n)] = (counts[cat(n)] || 0) + 1);
     const ext = nodes.filter(n => n.kind === "ext" && visible(n)).length;
     const order = Object.keys(COLORS).filter(m => counts[m]);
     legend.innerHTML = order.map(m =>
       `<div class="item ${hiddenMethods.has(m) ? "off" : ""}" data-m="${m}"><span class="dot" style="background:${COLORS[m]}"></span>${m}<span class="n">${counts[m]}</span></div>`).join("") +
       `<div class="item" style="cursor:default"><span class="dot" style="background:${EXT_FILL};border:1px solid #6b7180"></span>External reference<span class="n">${ext}</span></div>` +
-      `<div class="hint">${EXPORT ? "Node size = number of reviewed papers citing it" : "Click a method to hide it · size = times cited by our set"}</div>`;
+      `<div class="hint">${EXPORT ? "Node size = number of reviewed papers citing it" : "Click a class to hide it · size = times cited by our set"}</div>`;
     if (!EXPORT) legend.querySelectorAll(".item[data-m]").forEach(it => it.onclick = () => {
       const m = it.dataset.m; hiddenMethods.has(m) ? hiddenMethods.delete(m) : hiddenMethods.add(m);
       renderLegend(); draw();
@@ -342,6 +353,9 @@
   document.getElementById("lbl").onchange = e => { showLabels = e.target.checked; draw(); };
   document.getElementById("arr").onchange = e => { showArrows = e.target.checked; draw(); };
   document.getElementById("fit").onclick = () => fit();
+  const modeEl = document.getElementById("mode");
+  modeEl.value = mode;
+  modeEl.onchange = () => { mode = modeEl.value; COLORS = PALETTES[mode]; hiddenMethods.clear(); renderLegend(); select(selected); draw(); };
   document.getElementById("png").onclick = () => {
     const a = document.createElement("a");
     a.download = "citation-graph.png"; a.href = canvas.toDataURL("image/png"); a.click();
@@ -353,7 +367,7 @@
     document.body.classList.add("export");
     const shown = nodes.filter(n => n.kind === "ext" && visible(n)).length;
     document.getElementById("exportSub").textContent =
-      `${keys.length} reviewed papers (coloured by methodology) and ${shown.toLocaleString()} external references` +
+      `${keys.length} reviewed papers (coloured by ${MODE_NAMES[mode]}) and ${shown.toLocaleString()} external references` +
       (minCite > 1 ? ` cited by at least ${minCite} of them` : "") + ` · arrows point from a paper to the work it cites`;
   }
   renderLegend();

@@ -1,145 +1,145 @@
-﻿doi,title,methodology,reason,year
-10.3390/v15122299,A Managerial Approach towards Modeling the Different Strains of the COVID-19 Virus Based on the Spatial GeoCity Model,ABM / IBM,title/keywords: 'multi-agent',2023
-10.1007/s40313-022-00920-3,A Multi-Agent-Based Simulation Model for the Spreading of Diseases Through Social Interactions During Pandemics,ABM / IBM,title/keywords: 'Multi-Agent',2022
-10.1109/wsc60868.2023.10407472,A Network-based Analytics Framework for High-Resolution Agent-based Epidemic Simulation Ensembles,ABM / IBM,title/keywords: 'Agent-based',2023
-10.1007/s41109-020-00299-7,A multi-agent model to study epidemic spreading and vaccination strategies in an urban-like environment,ABM / IBM,title/keywords: 'multi-agent',2020
-10.1007/s11071-023-08489-5,A stochastic agent-based model to evaluate COVID-19 transmission influenced by human mobility,ABM / IBM,title/keywords: 'agent-based',2023
-10.1109/bigdata52589.2021.9671811,AI-Driven Agent-Based Models to Study the Role of Vaccine Acceptance in Controlling COVID-19 Spread in the US,ABM / IBM,title/keywords: 'Agent-Based',2021
-10.3390/ijerph191610242,"Agent Simulation Model of COVID-19 Epidemic Agent-Based on GIS: A Case Study of Huangpu District, Shanghai",ABM / IBM,title/keywords: 'Agent Simulation',2022
-10.1007/978-3-030-94191-8_42,Agent-Based Model for Analyzing COVID-19 Infection in the Campus Using AnyLogic Software,ABM / IBM,title/keywords: 'Agent-Based',2022
-10.1109/ssci50451.2021.9660184,Agent-Based Modelling of the spread of COVID-19 in Corsica,ABM / IBM,title/keywords: 'Agent-Based',2021
-10.1109/ieem50564.2021.9672878,Agent-based Modeling as a Tool for Predicting the Spatial-temporal Diffusion of the COVID-19 Pandemic,ABM / IBM,title/keywords: 'Agent-based',2021
-10.1007/s10729-021-09558-0,Agent-based evolving network modeling: a new simulation method for modeling low prevalence infectious diseases,ABM / IBM,title/keywords: 'Agent-based',2021
-10.1038/s41598-022-25480-z,Agent-based model using GPS analysis for infection spread and inhibition mechanism of SARS-CoV-2 in Tokyo,ABM / IBM,title/keywords: 'Agent-based',2022
-10.1016/j.compbiomed.2025.110269,Agent-based modeling for realistic reproduction of human mobility and contact behavior to evaluate test and isolation strategies in epidemic infectious disease spread,ABM / IBM,title/keywords: 'Agent-based',2025
-10.1016/j.idm.2021.11.004,Agent-based modeling of COVID-19 outbreaks for New York state and UK: Parameter identification algorithm,ABM / IBM,title/keywords: 'Agent-based',2022
-10.1038/s41598-024-63795-1,Agent-based modeling to estimate the impact of lockdown scenarios and events on a pandemic exemplified on SARS-CoV-2,ABM / IBM,title/keywords: 'Agent-based',2024
-10.1038/s41467-022-29015-y,Agent-based modelling of reactive vaccination of workplaces and schools against COVID-19,ABM / IBM,title/keywords: 'Agent-based',2022
-10.1109/smart-tech49988.2020.00059,Agent-based simulation for COVID-19 outbreak within a semi-closed environment,ABM / IBM,title/keywords: 'Agent-based',2020
-10.1007/s12076-023-00336-w,Agent-based simulation of COVID-19 containment measures: the case of lockdowns in cities,ABM / IBM,title/keywords: 'Agent-based',2023
-10.1007/978-3-030-91646-6_9,An Agent-Based Model of COVID-19 Diffusion to Plan and Evaluate Intervention Policies,ABM / IBM,title/keywords: 'Agent-Based',2021
-10.1007/978-3-030-63128-4_6,An Agent-Based Study of the Impact of Sensitization on the Spread of Covid 19 in Burkina Faso,ABM / IBM,title/keywords: 'Agent-Based',2021
-10.1038/s41598-022-25175-5,An LBS and agent-based simulator for Covid-19 research,ABM / IBM,title/keywords: 'agent-based',2022
-10.1038/s41598-024-83238-1,An agent based simulation of COVID-19 history in Catalonia using extensive real datasets,ABM / IBM,title/keywords: 'agent based',2024
-10.1007/s00466-020-01886-2,An agent-based computational framework for simulation of global pandemic and social response on planet X,ABM / IBM,title/keywords: 'agent-based',2020
-10.1038/s41598-025-97076-2,An agent-based model of COVID- 19 in the food industry for assessing public health and economic impacts of infection control strategies,ABM / IBM,title/keywords: 'agent-based',2025
-10.1016/j.idm.2023.11.001,An agent-based model with antibody dynamics information in COVID-19 epidemic simulation,ABM / IBM,title/keywords: 'agent-based',2023
-10.1007/s10489-021-03145-0,An edge-driven multi-agent optimization model for infectious disease detection,ABM / IBM,title/keywords: 'multi-agent',2022
-10.1109/acit69831.2026.11700005,Analysis of Epidemic Dynamics Under Social Distancing and Mobility Restrictions Using Agent-Based Modeling,ABM / IBM,title/keywords: 'Agent-Based',2026
-10.1007/978-3-030-90318-3_72,Applying an Agent-Based Approach to Modeling COVID-19,ABM / IBM,title/keywords: 'Agent-Based',2021
-10.1007/978-3-031-61034-9_6,Aspects of Modeling Human Behavior in Agent-Based Social Simulation – What Can We Learn from the COVID-19 Pandemic?,ABM / IBM,title/keywords: 'Agent-Based',2024
-10.1109/sibircon63777.2024.10758442,Assessing the Applicability of the Multiagent Modeling Approach to the Epidemic Surveillance of COVID-19 in Russian Cities,ABM / IBM,title/keywords: 'agent Model',2024
-10.1038/s41467-022-28170-6,Assessing the impact of SARS-CoV-2 prevention measures in Austrian schools using agent-based simulations and cluster tracing data,ABM / IBM,title/keywords: 'agent-based',2022
-10.3390/tropicalmed7120399,Assessment Model for Rapid Suppression of SARS-CoV-2 Transmission under Government Control,ABM / IBM,title/keywords: 'multi-agent',2022
-10.3389/fpubh.2020.563247,"COMOKIT: A Modeling Kit to Understand, Analyze, and Compare the Impacts of Mitigation Policies Against the COVID-19 Epidemic at the Scale of a City",ABM / IBM,title/keywords: 'agent-based',2020
-10.1007/s41745-020-00211-3,City-Scale Agent-Based Simulators for the Study of Non-pharmaceutical Interventions in the Context of the COVID-19 Epidemic,ABM / IBM,title/keywords: 'Agent-Based',2020
-10.1007/978-3-030-73241-7_21,Covid-19 Superspreading Events Network Analysis from Agent-Based Model with Mobility Restriction,ABM / IBM,title/keywords: 'Agent-Based',2021
-10.1177/10943420221127034,Data-driven scalable pipeline using national agent-based models for real-time pandemic response and decision support,ABM / IBM,title/keywords: 'agent-based',2023
-10.1007/s42081-022-00163-1,Determination of optimal prevention strategy for COVID-19 based on multi-agent simulation,ABM / IBM,title/keywords: 'multi-agent',2022
-10.1016/s2352-4642(20)30250-9,"Determining the optimal strategy for reopening schools, the impact of test and trace interventions, and the risk of occurrence of a second COVID-19 epidemic wave in the UK: a modelling study",ABM / IBM,RQ1 note: 'individual-based',2020
-10.1007/978-3-031-52385-4_42,Dynamic Agent-Based Model for COVID-19 Epidemic Spread Using Social Network Information,ABM / IBM,title/keywords: 'Agent-Based',2024
-10.1007/s11116-021-10210-7,Easing or tightening control strategies: determination of COVID-19 parameters for an agent-based model,ABM / IBM,title/keywords: 'agent-based',2021
-10.1007/s11071-025-11967-7,Epidemic control under hidden transmission and network heterogeneity using individual-based modeling and reinforcement learning,ABM / IBM,title/keywords: 'individual-based',2026
-10.1007/s11071-025-11649-4,Establishment and research of individual-based markov chain model for COVID-19 transmission in a boarding school,ABM / IBM,title/keywords: 'individual-based',2025
-10.1007/978-3-031-55326-4_2,Estimating the Spread of COVID-19 Due to Transportation Networks Using Agent-Based Modeling,ABM / IBM,title/keywords: 'Agent-Based',2024
-10.1109/wsc68292.2025.11339017,Evaluating Epidemic Scenarios with Agent-Based Simulation: A Case Study from UK Public Health Workshop,ABM / IBM,title/keywords: 'Agent-Based',2025
-10.1109/wsc60868.2023.10407633,Evaluating Parallelization Strategies for Large-Scale Individual-based Infectious Disease Simulations,ABM / IBM,title/keywords: 'Individual-based',2023
-10.1038/s41598-023-46277-8,Evaluation of COVID-19 intervention policies in South Korea using the stochastic individual-based model,ABM / IBM,title/keywords: 'individual-based',2023
-10.1007/978-3-032-24724-7_33,Evaluation of Vaccination Strategies in an Agent-Based SEIRV Epidemic Model,ABM / IBM,title/keywords: 'Agent-Based',2026
-10.1038/s41598-021-84192-y,Evaluation of reopening strategies for educational institutions during COVID-19 through agent based simulation,ABM / IBM,title/keywords: 'agent based',2021
-10.1007/978-3-031-59131-0_2,"Exploring Different Approaches to Epidemic Processes Simulation: Compartmental, Machine Learning, and Agent-Based Models",ABM / IBM,title/keywords: 'Agent-Based',2024
-10.1038/s41598-020-79000-y,Exploring the effectiveness of a COVID-19 contact tracing app using an agent-based model,ABM / IBM,title/keywords: 'agent-based',2020
-10.1109/indin58382.2024.10774453,FLARES: A Framework for Large-Scale Agent-Based Rapid Epidemic Simulation,ABM / IBM,title/keywords: 'Agent-Based',2024
-10.1007/978-3-030-37442-6_19,Feasibility Study on Multi-agent Simulations of a Seasonal Influenza Epidemic in a Closed Space,ABM / IBM,title/keywords: 'Multi-agent',2020
-10.1109/jbhi.2022.3160243,Fine-Grained Agent-Based Modeling to Predict Covid-19 Spreading and Effect of Policies in Large-Scale Scenarios,ABM / IBM,title/keywords: 'Agent-Based',2022
-10.1007/s00285-022-01794-4,From individual-based epidemic models to McKendrick-von Foerster PDEs: a guide to modeling and inferring COVID-19 dynamics,ABM / IBM,title/keywords: 'individual-based',2022
-10.1016/j.epidem.2026.100900,Generating geographically detailed synthetic contact networks: A generalizable approach with applications to epidemic outcome disparities,ABM / IBM,title/keywords: 'Agent-based',2026
-10.1109/smartworld-uic-atc-scalcom-digitaltwin-pricomp-metaverse56740.2022.00085,HMES: A Scalable Human Mobility and Epidemic Simulation System with Fast Intervention Modeling,ABM / IBM,RQ1 note: 'individual-level',2022
-10.1101/2020.09.27.20199737,High-Quality Masks Reduce COVID-19 Infections and Deaths in the US,ABM / IBM,RQ1 note: 'Agent-based',2021
-10.1007/978-3-031-85703-4_18,High-Resolution Agent-Based Modeling of Campus Population Behaviors for Pandemic Response Planning,ABM / IBM,title/keywords: 'Agent-Based',2025
-10.1186/s12889-024-18310-6,How individuals’ opinions influence society’s resistance to epidemics: an agent-based model approach,ABM / IBM,title/keywords: 'agent-based',2024
-10.1038/s41598-023-37980-7,Impact of school operating scenarios on COVID-19 transmission under vaccination in the U.S.: an agent-based simulation model,ABM / IBM,title/keywords: 'agent-based',2023
-10.1109/wsc60868.2023.10408157,Inferring Epidemic Dynamics Using Gaussian Process Emulation of Agent-Based Simulations,ABM / IBM,title/keywords: 'Agent-Based',2023
-10.3390/e27050507,Integrating Human Mobility Models with Epidemic Modeling: A Framework for Generating Synthetic Temporal Contact Networks,ABM / IBM,title/keywords: 'agent-based',2025
-10.1016/j.cmpb.2026.109410,Integrating evolutionary game theory with SEIRS models: A spatial epidemic simulator for strategy-based interventions,ABM / IBM,title/keywords: 'Agent-based',2026
-10.1016/j.onehlt.2026.101389,Integrating viral kinetics and population spread in a one health framework to explain variant-specific epidemic dynamics,ABM / IBM,title/keywords: 'Agent-based',2026
-10.1038/s41598-024-66741-3,Intervention effect of targeted workplace closures may be approximated by single-layered networks in an individual-based model of COVID-19 control,ABM / IBM,title/keywords: 'individual-based',2024
-10.1007/978-3-031-61312-8_12,Local vs. Global Risk Perception’s Effect in Dampening Infectious Disease Outbreaks – An Agent-Based Modeling Study,ABM / IBM,title/keywords: 'Agent-Based',2024
-10.1038/s41598-026-66481-6,MEmilio: a high performance Modular EpideMIcs simuLatIOn software for multi-scale and comparative simulations of infectious disease dynamics,ABM / IBM,title/keywords: 'Agent-based',2026
-10.1134/s1990478923020217,Mathematical Modelling of COVID-19 Incidence in Moscow with an Agent-Based Model,ABM / IBM,title/keywords: 'Agent-Based',2023
-10.1371/journal.pcbi.1009264,Mitigating COVID-19 outbreaks in workplaces and schools by hybrid telecommuting,ABM / IBM,RQ1 note: 'agent-based',2021
-10.1186/s12889-024-18157-x,Modeling COVID-19 spread using multi-agent simulation with small-world network approach,ABM / IBM,title/keywords: 'multi-agent',2024
-10.1109/tcss.2022.3214108,Modeling Human Temporal and Spatial Structured Contacts for Epidemic Prediction,ABM / IBM,title/keywords: 'Agent-based',2024
-10.1109/icbcb52223.2021.9459225,Modeling Human Travel and Social Contact with Multi-layer Networks for Epidemic Prediction,ABM / IBM,title/keywords: 'agent-based',2021
-10.1016/j.rinp.2020.103662,Modeling and analysis of different scenarios for the spread of COVID-19 by using the modified multi-agent systems - Evidence from the selected countries,ABM / IBM,title/keywords: 'multi-agent',2021
-10.1016/j.healthplace.2025.103422,Modeling the spatiotemporal transmission of COVID-19 epidemic by coupling the heterogeneous impact of detection rates: A case study in Hong Kong,ABM / IBM,title/keywords: 'Agent-based',2025
-10.1109/access.2020.3001298,Modelling Strong Control Measures for Epidemic Propagation With Networks—A COVID-19 Case Study,ABM / IBM,title/keywords: 'Agent based',2020
-10.1136/bmjgh-2020-003727,Modelling interventions to control COVID-19 outbreaks in a refugee camp,ABM / IBM,RQ1 note: 'agent-based',2020
-10.1109/icraie51050.2020.9358293,Multi-Agent Simulation of Core Spatial SIR Models for Epidemics Spread in a Population,ABM / IBM,title/keywords: 'Multi-Agent',2020
-10.1038/s41598-022-22945-z,Multi-agent simulation model updating and forecasting for the evaluation of COVID-19 transmission,ABM / IBM,title/keywords: 'Multi-agent',2022
-10.1016/j.epidem.2023.100677,On the contact tracing for COVID-19: A simulation study,ABM / IBM,title/keywords: 'Agent-based',2023
-10.1109/saci58269.2023.10158557,On the impact of population density and mobility restrictions in the control of epidemic spreading,ABM / IBM,title/keywords: 'agent-based',2023
-10.1186/s12859-022-04799-4,Optimize data-driven multi-agent simulation for COVID-19 transmission,ABM / IBM,title/keywords: 'multi-agent',2022
-10.1109/siscon66686.2025.11408973,Pandemic Simulation Using PINN Model in GAMA Platform,ABM / IBM,title/keywords: 'agent-based',2025
-10.1109/ipdps64566.2025.00050,Pandemics in Silico: Scaling Agent-Based Simulations on Realistic Social Contact Networks,ABM / IBM,title/keywords: 'Agent-Based',2025
-10.3390/e22020133,Phase Transitions in Spatial Connectivity during Influenza Pandemics,ABM / IBM,title/keywords: 'agent-based',2020
-10.1038/s41598-022-18284-8,Predicting and preventing COVID-19 outbreaks in indoor environments: an agent-based modeling study,ABM / IBM,title/keywords: 'agent-based',2022
-10.1057/s41599-021-00830-w,Predicting effectiveness of countermeasures during the COVID-19 outbreak in South Africa using agent-based simulation,ABM / IBM,title/keywords: 'agent-based',2021
-10.1371/journal.pone.0259037,"Predicting the effects of COVID-19 related interventions in urban settings by combining activity-based modelling, agent-based simulation, and mobile phone data",ABM / IBM,title/keywords: 'agent-based',2021
-10.1007/978-3-031-10522-7_5,Prediction of the Impact of the End of year Festivities on the Local Epidemiology of COVID-19 Using Agent-Based Simulation with Hidden Markov Models,ABM / IBM,title/keywords: 'Agent-Based',2022
-10.1109/cscwd54268.2022.9776172,Prediction of the impact of intervention methods on the epidemic of novel coronavirus based on a multi-agent model,ABM / IBM,title/keywords: 'multi-agent',2022
-10.1109/icac64487.2024.10851169,Real World Data-Driven Agent-Based Modeling for Health Policy Insights During Epidemics,ABM / IBM,title/keywords: 'Agent-Based',2024
-10.1038/s41591-020-1000-7,Revealing COVID-19 transmission in Australia by SARS-CoV-2 genome sequencing and agent-based modeling,ABM / IBM,title/keywords: 'agent-based',2020
-10.1016/j.apgeog.2022.102702,"Risk assessment for precise intervention of COVID-19 epidemic based on available big data and spatio-temporal simulation method: Empirical evidence from different public places in Guangzhou, China",ABM / IBM,RQ1 note: 'Individual-based',2022
-10.1109/ipdps49936.2021.00072,Scalable Epidemiological Workflows to Support COVID-19 Planning and Response,ABM / IBM,manual override,2021
-10.1109/icsai68704.2025.11345853,Simulating the Spread of an Infectious Disease in a Small Community,ABM / IBM,title/keywords: 'Agent-Based',2025
-10.1134/s1990478923010118,Simulation of COVID-19 Spread Scenarios in the Republic of Kazakhstan Based on Regularization of the Agent-Based Model,ABM / IBM,title/keywords: 'Agent-Based',2023
-10.1371/journal.pone.0241949,Simulation-free estimation of an individual-based SEIR model for evaluating nonpharmaceutical interventions with an application to COVID-19 in the District of Columbia,ABM / IBM,title/keywords: 'individual-based',2020
-10.1038/s41598-020-80162-y,Social distancing and epidemic resurgence in agent-based susceptible-infectious-recovered models,ABM / IBM,title/keywords: 'agent-based',2021
-10.1016/j.rinp.2021.104433,Socio-demographic and health factors drive the epidemic progression and should guide vaccination strategies for best COVID-19 containment,ABM / IBM,title/keywords: 'Agent-based',2021
-10.1098/rsos.220018,Spatial heterogeneity affects predictions from early-curve fitting of pandemic outbreaks: a case study using population data from Denmark,ABM / IBM,title/keywords: 'agent-based',2022
-10.1371/journal.pcbi.1009090,Spatially resolved simulations of the spread of COVID-19 in three European countries,ABM / IBM,RQ1 note: 'agent-based',2021
-10.1016/j.imu.2020.100403,"Spatio-temporal simulation of the novel coronavirus (COVID-19) outbreak using the agent-based modeling approach (case study: Urmia, Iran)",ABM / IBM,title/keywords: 'agent-based',2020
-10.1016/j.cities.2020.103010,Spread of COVID-19 in China: analysis from a city-based epidemic and mobility model,ABM / IBM,RQ1 note: 'multi-agent',2021
-10.3389/fcimb.2025.1547601,Study on the impact of COVID-19 epidemic and agent disease risk simulation model based on individual factors in Xi'an City,ABM / IBM,title/keywords: 'agent',2025
-10.1136/bmjopen-2025-104621,Studying COVID-19 transmission in US state prisons using an agent-based modelling approach: a simulation study,ABM / IBM,title/keywords: 'agent-based',2025
-10.1007/978-3-031-08754-7_35,The Importance of Scaling for an Agent Based Model: An Illustrative Case Study with COVID-19 in Zimbabwe,ABM / IBM,title/keywords: 'Agent Based',2022
-10.1109/icc45041.2023.10279814,The Interplay of Clustering and Evolution in the Emergence of Epidemics on Networks,ABM / IBM,title/keywords: 'Agent-based',2023
-10.2196/90393,Transmission Dominance Under Random-Contact Intensification in Epidemic Networks: Multilayer Contact Network Simulation Study,ABM / IBM,title/keywords: 'agent-based',2026
-10.1007/s10844-021-00649-6,UTLDR: an agent-based framework for modeling infectious diseases and public interventions,ABM / IBM,title/keywords: 'agent-based',2021
-10.1007/978-3-030-94548-0_7,Using Agent-Based Modelling to Understand Advantageous Behaviours Against COVID-19 Transmission in the Built Environment,ABM / IBM,title/keywords: 'Agent-Based',2022
-10.1109/tcbb.2020.3018901,Using Symmetry to Enhance the Performance of Agent-Based Epidemic Models,ABM / IBM,title/keywords: 'Agent-Based',2022
-10.1038/s41598-022-15605-9,Using multiagent modeling to forecast the spatiotemporal development of the COVID-19 pandemic in Poland,ABM / IBM,title/keywords: 'agent model',2022
-10.23919/annsim52504.2021.9552046,A Modeling and Simulation Platform for Space-Based Compartmental Modeling of Pandemic Spread,Compartmental (other),title/keywords: 'Compartment',2021
-10.1007/s41403-020-00197-5,An Agent-Based Digital Twin for Exploring Localized Non-pharmaceutical Interventions to Control COVID-19 Pandemic,Digital Twin,title/keywords: 'Digital Twin',2021
-10.1371/journal.pmed.1005172,Assessing spatial transmission risk of respiratory infectious diseases across cities of different socioeconomic tiers in China: A modelling study,Digital Twin,RQ1 note: 'digital twin',2026
-10.1038/s41598-025-32962-3,Blockchain and digital twin integration for predictive and secure pandemic alerting,Digital Twin,title/keywords: 'digital twin',2025
-10.1007/s40747-024-01683-x,CitySEIRCast: an agent-based city digital twin for pandemic analysis and simulation,Digital Twin,title/keywords: 'digital twin',2024
-10.1038/s43856-024-00621-9,Digital twin simulation modelling shows that mass testing and local lockdowns effectively controlled COVID-19 in Denmark,Digital Twin,title/keywords: 'Digital twin',2024
-10.1038/s41598-023-27711-3,Frequent and unpredictable changes in COVID-19 policies and restrictions reduce the accuracy of model forecasts,Digital Twin,RQ1 note: 'digital twin',2023
-10.1016/j.jpdc.2024.104899,Novel multi-cluster workflow system to support real-time HPC-enabled epidemic science: Investigating the impact of vaccine acceptance on COVID-19 spread,Digital Twin,RQ1 note: 'digital twin',2024
-10.1186/s12911-026-03523-z,Optimized explainable AI and digital twin for patient flow improvement in ICU during respiratory epidemics,Digital Twin,title/keywords: 'digital twin',2026
-10.1109/tps-isa58951.2023.00013,Synthetic Information and Digital Twins for Pandemic Science: Challenges and Opportunities,Digital Twin,title/keywords: 'Digital Twin',2023
-10.1007/978-3-031-21983-2_6,The Social Digital Twin for Liveable Cities: A COVID-19 Case Study,Digital Twin,title/keywords: 'Digital Twin',2023
-10.1109/igarss47720.2021.9554875,Deep Reinforcement Learning Interdependent Healthcare Critical Infrastructure Simulation model for Dynamically Varying COVID-19 scenario - A case study of a Metro City,ML / AI,manual override,2021
-10.1371/journal.pcbi.1013849,Gaussian process emulation for exploring complex infectious disease models,ML / AI,title/keywords: 'Gaussian process',2025
-10.1186/s12919-026-00398-w,Leveraging AI for infectious disease modelling and public health decision making,ML / AI,title/keywords: 'AI',2026
-10.1109/icecet63943.2025.11472546,Optimizing Epidemic Response Through AI-Based Predictions: Machine Learning Approaches to Forecasting and Healthcare Resource Distribution,ML / AI,title/keywords: 'AI',2025
-10.1073/pnas.2313171120,A simplicial epidemic model for COVID-19 spread analysis,Network-based,manual override,2024
-10.1007/s13721-022-00385-z,An integrated simulation framework for the prevention and mitigation of pandemics caused by airborne pathogens,Network-based,title/keywords: 'Graph',2022
-10.1016/j.idm.2024.08.006,Assessing the impact of disease incidence and immunization on the resilience of complex networks during epidemics,Network-based,title/keywords: 'network',2024
-10.1038/s41598-026-36212-y,Epidemic spread with asymptomatic infectious period in contact adaptive networks,Network-based,title/keywords: 'network',2026
-10.1063/5.0222847,Epidemic spreading on mixing group with face-to-face interaction,Network-based,manual override,2024
-10.1093/comnet/cnae017,Flexible Bayesian inference on partially observed epidemics,Network-based,title/keywords: 'network',2024
-10.1016/j.dib.2025.112373,High-resolution datasets of synthetic human contact network in 13 countries for infectious disease transmission,Network-based,title/keywords: 'network',2025
-10.1109/tnse.2020.2987771,Network Reconstruction and Prediction of Epidemic Outbreaks for General Group-Based Compartmental Epidemic Models,Network-based,title/keywords: 'Network',2020
-10.1109/ieem58616.2023.10406839,Prediction Model for Infectious Disease Outbreak Tree in Social Contact Networks,Network-based,title/keywords: 'Network',2023
-10.1016/j.physa.2022.128246,Transmission characteristic and dynamic analysis of COVID-19 on contact network with Tianjin city in China,Network-based,title/keywords: 'network',2022
-10.1007/978-3-031-20429-6_53,A Review of Agent-Based Model Simulation for Covid 19 Spread,Review / Survey,title says review/survey,2023
-10.1016/j.imed.2023.01.002,"Big data technology in infectious diseases modeling, simulation, and prediction after the COVID-19 outbreak",Review / Survey,manual override,2023
-10.1016/j.physrep.2020.07.005,"COVID-19 and SARS-CoV-2. Modeling the present, looking at the future",Review / Survey,manual override,2020
-10.1017/s0950268826102118,Ethnic inequities in mathematical models for respiratory infectious disease: A systematic review,Review / Survey,title says review/survey,2026
-10.3389/fpubh.2022.1033432,Simulation and forecasting models of COVID-19 taking into account spatio-temporal dynamic characteristics: A review,Review / Survey,title says review/survey,2022
-10.1186/s40249-025-01378-6,"Social, mobility and contact networks in shaping health behaviours and infectious disease dynamics: a scoping review",Review / Survey,title says review/survey,2025
-10.1109/wsc48552.2020.9383869,Anomalous Transport of Infectious Diseases in Structured Populations,SIR family,RQ1 note: 'SIR',2020
-10.3389/fams.2021.650716,"Monitoring and Forecasting COVID-19: Heuristic Regression, Susceptible-Infected-Removed Model and, Spatial Stochastic",SIR family,title/keywords: 'Susceptible-Infect',2021
+﻿doi,title,methodology,reason,epidemic_model,model_reason,year
+10.3390/v15122299,A Managerial Approach towards Modeling the Different Strains of the COVID-19 Virus Based on the Spatial GeoCity Model,ABM / IBM,title/keywords: 'multi-agent',Other / not stated,no SIR/SEIR wording found,2023
+10.1007/s40313-022-00920-3,A Multi-Agent-Based Simulation Model for the Spreading of Diseases Through Social Interactions During Pandemics,ABM / IBM,title/keywords: 'Multi-Agent',Other / not stated,no SIR/SEIR wording found,2022
+10.1109/wsc60868.2023.10407472,A Network-based Analytics Framework for High-Resolution Agent-based Epidemic Simulation Ensembles,ABM / IBM,title/keywords: 'Agent-based',SEIR family,RQ1 note: 'SEIR',2023
+10.1007/s41109-020-00299-7,A multi-agent model to study epidemic spreading and vaccination strategies in an urban-like environment,ABM / IBM,title/keywords: 'multi-agent',Other / not stated,no SIR/SEIR wording found,2020
+10.1007/s11071-023-08489-5,A stochastic agent-based model to evaluate COVID-19 transmission influenced by human mobility,ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2023
+10.1109/bigdata52589.2021.9671811,AI-Driven Agent-Based Models to Study the Role of Vaccine Acceptance in Controlling COVID-19 Spread in the US,ABM / IBM,title/keywords: 'Agent-Based',Other / not stated,no SIR/SEIR wording found,2021
+10.3390/ijerph191610242,"Agent Simulation Model of COVID-19 Epidemic Agent-Based on GIS: A Case Study of Huangpu District, Shanghai",ABM / IBM,title/keywords: 'Agent Simulation',Other / not stated,no SIR/SEIR wording found,2022
+10.1007/978-3-030-94191-8_42,Agent-Based Model for Analyzing COVID-19 Infection in the Campus Using AnyLogic Software,ABM / IBM,title/keywords: 'Agent-Based',Other / not stated,no SIR/SEIR wording found,2022
+10.1109/ssci50451.2021.9660184,Agent-Based Modelling of the spread of COVID-19 in Corsica,ABM / IBM,title/keywords: 'Agent-Based',SIR family,abstract: 'SIR',2021
+10.1109/ieem50564.2021.9672878,Agent-based Modeling as a Tool for Predicting the Spatial-temporal Diffusion of the COVID-19 Pandemic,ABM / IBM,title/keywords: 'Agent-based',Other / not stated,no SIR/SEIR wording found,2021
+10.1007/s10729-021-09558-0,Agent-based evolving network modeling: a new simulation method for modeling low prevalence infectious diseases,ABM / IBM,title/keywords: 'Agent-based',Other / not stated,no SIR/SEIR wording found,2021
+10.1038/s41598-022-25480-z,Agent-based model using GPS analysis for infection spread and inhibition mechanism of SARS-CoV-2 in Tokyo,ABM / IBM,title/keywords: 'Agent-based',Other / not stated,no SIR/SEIR wording found,2022
+10.1016/j.compbiomed.2025.110269,Agent-based modeling for realistic reproduction of human mobility and contact behavior to evaluate test and isolation strategies in epidemic infectious disease spread,ABM / IBM,title/keywords: 'Agent-based',Other / not stated,no SIR/SEIR wording found,2025
+10.1016/j.idm.2021.11.004,Agent-based modeling of COVID-19 outbreaks for New York state and UK: Parameter identification algorithm,ABM / IBM,title/keywords: 'Agent-based',Other / not stated,no SIR/SEIR wording found,2022
+10.1038/s41598-024-63795-1,Agent-based modeling to estimate the impact of lockdown scenarios and events on a pandemic exemplified on SARS-CoV-2,ABM / IBM,title/keywords: 'Agent-based',Other / not stated,no SIR/SEIR wording found,2024
+10.1038/s41467-022-29015-y,Agent-based modelling of reactive vaccination of workplaces and schools against COVID-19,ABM / IBM,title/keywords: 'Agent-based',Other / not stated,no SIR/SEIR wording found,2022
+10.1109/smart-tech49988.2020.00059,Agent-based simulation for COVID-19 outbreak within a semi-closed environment,ABM / IBM,title/keywords: 'Agent-based',Other / not stated,no SIR/SEIR wording found,2020
+10.1007/s12076-023-00336-w,Agent-based simulation of COVID-19 containment measures: the case of lockdowns in cities,ABM / IBM,title/keywords: 'Agent-based',SEIR family,abstract: 'SEIR',2023
+10.1007/978-3-030-91646-6_9,An Agent-Based Model of COVID-19 Diffusion to Plan and Evaluate Intervention Policies,ABM / IBM,title/keywords: 'Agent-Based',Other / not stated,no SIR/SEIR wording found,2021
+10.1007/978-3-030-63128-4_6,An Agent-Based Study of the Impact of Sensitization on the Spread of Covid 19 in Burkina Faso,ABM / IBM,title/keywords: 'Agent-Based',Other / not stated,no SIR/SEIR wording found,2021
+10.1038/s41598-022-25175-5,An LBS and agent-based simulator for Covid-19 research,ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2022
+10.1038/s41598-024-83238-1,An agent based simulation of COVID-19 history in Catalonia using extensive real datasets,ABM / IBM,title/keywords: 'agent based',Other / not stated,no SIR/SEIR wording found,2024
+10.1007/s00466-020-01886-2,An agent-based computational framework for simulation of global pandemic and social response on planet X,ABM / IBM,title/keywords: 'agent-based',SIR family,RQ1 note: 'SIR',2020
+10.1038/s41598-025-97076-2,An agent-based model of COVID- 19 in the food industry for assessing public health and economic impacts of infection control strategies,ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2025
+10.1016/j.idm.2023.11.001,An agent-based model with antibody dynamics information in COVID-19 epidemic simulation,ABM / IBM,title/keywords: 'agent-based',SEIR family,RQ1 note: 'SEIR',2023
+10.1007/s10489-021-03145-0,An edge-driven multi-agent optimization model for infectious disease detection,ABM / IBM,title/keywords: 'multi-agent',Other / not stated,no SIR/SEIR wording found,2022
+10.1109/acit69831.2026.11700005,Analysis of Epidemic Dynamics Under Social Distancing and Mobility Restrictions Using Agent-Based Modeling,ABM / IBM,title/keywords: 'Agent-Based',SEIR family,RQ1 note: 'SEIR',2026
+10.1007/978-3-030-90318-3_72,Applying an Agent-Based Approach to Modeling COVID-19,ABM / IBM,title/keywords: 'Agent-Based',Other / not stated,no SIR/SEIR wording found,2021
+10.1007/978-3-031-61034-9_6,Aspects of Modeling Human Behavior in Agent-Based Social Simulation – What Can We Learn from the COVID-19 Pandemic?,ABM / IBM,title/keywords: 'Agent-Based',Other / not stated,no SIR/SEIR wording found,2024
+10.1109/sibircon63777.2024.10758442,Assessing the Applicability of the Multiagent Modeling Approach to the Epidemic Surveillance of COVID-19 in Russian Cities,ABM / IBM,title/keywords: 'agent Model',Other / not stated,no SIR/SEIR wording found,2024
+10.1038/s41467-022-28170-6,Assessing the impact of SARS-CoV-2 prevention measures in Austrian schools using agent-based simulations and cluster tracing data,ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2022
+10.3390/tropicalmed7120399,Assessment Model for Rapid Suppression of SARS-CoV-2 Transmission under Government Control,ABM / IBM,title/keywords: 'multi-agent',Other / not stated,no SIR/SEIR wording found,2022
+10.3389/fpubh.2020.563247,"COMOKIT: A Modeling Kit to Understand, Analyze, and Compare the Impacts of Mitigation Policies Against the COVID-19 Epidemic at the Scale of a City",ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2020
+10.1007/s41745-020-00211-3,City-Scale Agent-Based Simulators for the Study of Non-pharmaceutical Interventions in the Context of the COVID-19 Epidemic,ABM / IBM,title/keywords: 'Agent-Based',SEIR family,RQ1 note: 'Exposed–Infect',2020
+10.1007/978-3-030-73241-7_21,Covid-19 Superspreading Events Network Analysis from Agent-Based Model with Mobility Restriction,ABM / IBM,title/keywords: 'Agent-Based',SIR family,RQ1 note: 'SIR',2021
+10.1177/10943420221127034,Data-driven scalable pipeline using national agent-based models for real-time pandemic response and decision support,ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2023
+10.1007/s42081-022-00163-1,Determination of optimal prevention strategy for COVID-19 based on multi-agent simulation,ABM / IBM,title/keywords: 'multi-agent',SEIR family,abstract: 'Exposed–Infect',2022
+10.1016/s2352-4642(20)30250-9,"Determining the optimal strategy for reopening schools, the impact of test and trace interventions, and the risk of occurrence of a second COVID-19 epidemic wave in the UK: a modelling study",ABM / IBM,RQ1 note: 'individual-based',Other / not stated,no SIR/SEIR wording found,2020
+10.1007/978-3-031-52385-4_42,Dynamic Agent-Based Model for COVID-19 Epidemic Spread Using Social Network Information,ABM / IBM,title/keywords: 'Agent-Based',SEIR family,RQ1 note: 'SEIR',2024
+10.1007/s11116-021-10210-7,Easing or tightening control strategies: determination of COVID-19 parameters for an agent-based model,ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2021
+10.1007/s11071-025-11967-7,Epidemic control under hidden transmission and network heterogeneity using individual-based modeling and reinforcement learning,ABM / IBM,title/keywords: 'individual-based',Other / not stated,no SIR/SEIR wording found,2026
+10.1007/s11071-025-11649-4,Establishment and research of individual-based markov chain model for COVID-19 transmission in a boarding school,ABM / IBM,title/keywords: 'individual-based',Other / not stated,no SIR/SEIR wording found,2025
+10.1007/978-3-031-55326-4_2,Estimating the Spread of COVID-19 Due to Transportation Networks Using Agent-Based Modeling,ABM / IBM,title/keywords: 'Agent-Based',Other / not stated,no SIR/SEIR wording found,2024
+10.1109/wsc68292.2025.11339017,Evaluating Epidemic Scenarios with Agent-Based Simulation: A Case Study from UK Public Health Workshop,ABM / IBM,title/keywords: 'Agent-Based',Other / not stated,no SIR/SEIR wording found,2025
+10.1109/wsc60868.2023.10407633,Evaluating Parallelization Strategies for Large-Scale Individual-based Infectious Disease Simulations,ABM / IBM,title/keywords: 'Individual-based',SEIR family,RQ1 note: 'SEIR',2023
+10.1038/s41598-023-46277-8,Evaluation of COVID-19 intervention policies in South Korea using the stochastic individual-based model,ABM / IBM,title/keywords: 'individual-based',SEIR family,RQ1 note: 'SEIR',2023
+10.1007/978-3-032-24724-7_33,Evaluation of Vaccination Strategies in an Agent-Based SEIRV Epidemic Model,ABM / IBM,title/keywords: 'Agent-Based',SEIR family,title/keywords: 'SEIRV',2026
+10.1038/s41598-021-84192-y,Evaluation of reopening strategies for educational institutions during COVID-19 through agent based simulation,ABM / IBM,title/keywords: 'agent based',Other / not stated,no SIR/SEIR wording found,2021
+10.1007/978-3-031-59131-0_2,"Exploring Different Approaches to Epidemic Processes Simulation: Compartmental, Machine Learning, and Agent-Based Models",ABM / IBM,title/keywords: 'Agent-Based',SIR family,title/keywords: 'SIR',2024
+10.1038/s41598-020-79000-y,Exploring the effectiveness of a COVID-19 contact tracing app using an agent-based model,ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2020
+10.1109/indin58382.2024.10774453,FLARES: A Framework for Large-Scale Agent-Based Rapid Epidemic Simulation,ABM / IBM,title/keywords: 'Agent-Based',Other / not stated,no SIR/SEIR wording found,2024
+10.1007/978-3-030-37442-6_19,Feasibility Study on Multi-agent Simulations of a Seasonal Influenza Epidemic in a Closed Space,ABM / IBM,title/keywords: 'Multi-agent',Other / not stated,no SIR/SEIR wording found,2020
+10.1109/jbhi.2022.3160243,Fine-Grained Agent-Based Modeling to Predict Covid-19 Spreading and Effect of Policies in Large-Scale Scenarios,ABM / IBM,title/keywords: 'Agent-Based',Other / not stated,no SIR/SEIR wording found,2022
+10.1007/s00285-022-01794-4,From individual-based epidemic models to McKendrick-von Foerster PDEs: a guide to modeling and inferring COVID-19 dynamics,ABM / IBM,title/keywords: 'individual-based',Other / not stated,no SIR/SEIR wording found,2022
+10.1016/j.epidem.2026.100900,Generating geographically detailed synthetic contact networks: A generalizable approach with applications to epidemic outcome disparities,ABM / IBM,title/keywords: 'Agent-based',SEIR family,"RQ1 note: 'exposed (E), infect'",2026
+10.1109/smartworld-uic-atc-scalcom-digitaltwin-pricomp-metaverse56740.2022.00085,HMES: A Scalable Human Mobility and Epidemic Simulation System with Fast Intervention Modeling,ABM / IBM,RQ1 note: 'individual-level',Other / not stated,no SIR/SEIR wording found,2022
+10.1101/2020.09.27.20199737,High-Quality Masks Reduce COVID-19 Infections and Deaths in the US,ABM / IBM,RQ1 note: 'Agent-based',SEIR family,RQ1 note: 'SEIR',2021
+10.1007/978-3-031-85703-4_18,High-Resolution Agent-Based Modeling of Campus Population Behaviors for Pandemic Response Planning,ABM / IBM,title/keywords: 'Agent-Based',Other / not stated,no SIR/SEIR wording found,2025
+10.1186/s12889-024-18310-6,How individuals’ opinions influence society’s resistance to epidemics: an agent-based model approach,ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2024
+10.1038/s41598-023-37980-7,Impact of school operating scenarios on COVID-19 transmission under vaccination in the U.S.: an agent-based simulation model,ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2023
+10.1109/wsc60868.2023.10408157,Inferring Epidemic Dynamics Using Gaussian Process Emulation of Agent-Based Simulations,ABM / IBM,title/keywords: 'Agent-Based',SEIR family,"RQ3 note: 'susceptible, exposed'",2023
+10.3390/e27050507,Integrating Human Mobility Models with Epidemic Modeling: A Framework for Generating Synthetic Temporal Contact Networks,ABM / IBM,title/keywords: 'agent-based',SIR family,RQ1 note: 'SIR',2025
+10.1016/j.cmpb.2026.109410,Integrating evolutionary game theory with SEIRS models: A spatial epidemic simulator for strategy-based interventions,ABM / IBM,title/keywords: 'Agent-based',SEIR family,title/keywords: 'SEIRS',2026
+10.1016/j.onehlt.2026.101389,Integrating viral kinetics and population spread in a one health framework to explain variant-specific epidemic dynamics,ABM / IBM,title/keywords: 'Agent-based',Other / not stated,no SIR/SEIR wording found,2026
+10.1038/s41598-024-66741-3,Intervention effect of targeted workplace closures may be approximated by single-layered networks in an individual-based model of COVID-19 control,ABM / IBM,title/keywords: 'individual-based',Other / not stated,no SIR/SEIR wording found,2024
+10.1007/978-3-031-61312-8_12,Local vs. Global Risk Perception’s Effect in Dampening Infectious Disease Outbreaks – An Agent-Based Modeling Study,ABM / IBM,title/keywords: 'Agent-Based',SEIR family,RQ1 note: 'SEIR',2024
+10.1038/s41598-026-66481-6,MEmilio: a high performance Modular EpideMIcs simuLatIOn software for multi-scale and comparative simulations of infectious disease dynamics,ABM / IBM,title/keywords: 'Agent-based',SEIR family,RQ3 note: 'SECIR',2026
+10.1134/s1990478923020217,Mathematical Modelling of COVID-19 Incidence in Moscow with an Agent-Based Model,ABM / IBM,title/keywords: 'Agent-Based',Other / not stated,no SIR/SEIR wording found,2023
+10.1371/journal.pcbi.1009264,Mitigating COVID-19 outbreaks in workplaces and schools by hybrid telecommuting,ABM / IBM,RQ1 note: 'agent-based',Other / not stated,no SIR/SEIR wording found,2021
+10.1186/s12889-024-18157-x,Modeling COVID-19 spread using multi-agent simulation with small-world network approach,ABM / IBM,title/keywords: 'multi-agent',SEIR family,abstract: 'SEIR',2024
+10.1109/tcss.2022.3214108,Modeling Human Temporal and Spatial Structured Contacts for Epidemic Prediction,ABM / IBM,title/keywords: 'Agent-based',Other / not stated,no SIR/SEIR wording found,2024
+10.1109/icbcb52223.2021.9459225,Modeling Human Travel and Social Contact with Multi-layer Networks for Epidemic Prediction,ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2021
+10.1016/j.rinp.2020.103662,Modeling and analysis of different scenarios for the spread of COVID-19 by using the modified multi-agent systems - Evidence from the selected countries,ABM / IBM,title/keywords: 'multi-agent',SIR family,RQ1 note: 'SIR',2021
+10.1016/j.healthplace.2025.103422,Modeling the spatiotemporal transmission of COVID-19 epidemic by coupling the heterogeneous impact of detection rates: A case study in Hong Kong,ABM / IBM,title/keywords: 'Agent-based',SEIR family,title/keywords: 'Susceptible-exposed',2025
+10.1109/access.2020.3001298,Modelling Strong Control Measures for Epidemic Propagation With Networks—A COVID-19 Case Study,ABM / IBM,title/keywords: 'Agent based',SEIR family,abstract: 'SEIR',2020
+10.1136/bmjgh-2020-003727,Modelling interventions to control COVID-19 outbreaks in a refugee camp,ABM / IBM,RQ1 note: 'agent-based',Other / not stated,no SIR/SEIR wording found,2020
+10.1109/icraie51050.2020.9358293,Multi-Agent Simulation of Core Spatial SIR Models for Epidemics Spread in a Population,ABM / IBM,title/keywords: 'Multi-Agent',SIR family,title/keywords: 'SIR',2020
+10.1038/s41598-022-22945-z,Multi-agent simulation model updating and forecasting for the evaluation of COVID-19 transmission,ABM / IBM,title/keywords: 'Multi-agent',Other / not stated,no SIR/SEIR wording found,2022
+10.1016/j.epidem.2023.100677,On the contact tracing for COVID-19: A simulation study,ABM / IBM,title/keywords: 'Agent-based',SEIR family,RQ1 note: 'SEIR',2023
+10.1109/saci58269.2023.10158557,On the impact of population density and mobility restrictions in the control of epidemic spreading,ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2023
+10.1186/s12859-022-04799-4,Optimize data-driven multi-agent simulation for COVID-19 transmission,ABM / IBM,title/keywords: 'multi-agent',Other / not stated,no SIR/SEIR wording found,2022
+10.1109/siscon66686.2025.11408973,Pandemic Simulation Using PINN Model in GAMA Platform,ABM / IBM,title/keywords: 'agent-based',SEIR family,abstract: 'Susceptible-Exposed',2025
+10.1109/ipdps64566.2025.00050,Pandemics in Silico: Scaling Agent-Based Simulations on Realistic Social Contact Networks,ABM / IBM,title/keywords: 'Agent-Based',SEIR family,RQ3 note: 'SEIR',2025
+10.3390/e22020133,Phase Transitions in Spatial Connectivity during Influenza Pandemics,ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2020
+10.1038/s41598-022-18284-8,Predicting and preventing COVID-19 outbreaks in indoor environments: an agent-based modeling study,ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2022
+10.1057/s41599-021-00830-w,Predicting effectiveness of countermeasures during the COVID-19 outbreak in South Africa using agent-based simulation,ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2021
+10.1371/journal.pone.0259037,"Predicting the effects of COVID-19 related interventions in urban settings by combining activity-based modelling, agent-based simulation, and mobile phone data",ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2021
+10.1007/978-3-031-10522-7_5,Prediction of the Impact of the End of year Festivities on the Local Epidemiology of COVID-19 Using Agent-Based Simulation with Hidden Markov Models,ABM / IBM,title/keywords: 'Agent-Based',Other / not stated,no SIR/SEIR wording found,2022
+10.1109/cscwd54268.2022.9776172,Prediction of the impact of intervention methods on the epidemic of novel coronavirus based on a multi-agent model,ABM / IBM,title/keywords: 'multi-agent',Other / not stated,no SIR/SEIR wording found,2022
+10.1109/icac64487.2024.10851169,Real World Data-Driven Agent-Based Modeling for Health Policy Insights During Epidemics,ABM / IBM,title/keywords: 'Agent-Based',SEIR family,title/keywords: 'SEIR',2024
+10.1038/s41591-020-1000-7,Revealing COVID-19 transmission in Australia by SARS-CoV-2 genome sequencing and agent-based modeling,ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2020
+10.1016/j.apgeog.2022.102702,"Risk assessment for precise intervention of COVID-19 epidemic based on available big data and spatio-temporal simulation method: Empirical evidence from different public places in Guangzhou, China",ABM / IBM,RQ1 note: 'Individual-based',SEIR family,RQ1 note: 'SEIR',2022
+10.1109/ipdps49936.2021.00072,Scalable Epidemiological Workflows to Support COVID-19 Planning and Response,ABM / IBM,manual override,Other / not stated,no SIR/SEIR wording found,2021
+10.1109/icsai68704.2025.11345853,Simulating the Spread of an Infectious Disease in a Small Community,ABM / IBM,title/keywords: 'Agent-Based',SEIR family,RQ1 note: 'SEIR',2025
+10.1134/s1990478923010118,Simulation of COVID-19 Spread Scenarios in the Republic of Kazakhstan Based on Regularization of the Agent-Based Model,ABM / IBM,title/keywords: 'Agent-Based',Other / not stated,no SIR/SEIR wording found,2023
+10.1371/journal.pone.0241949,Simulation-free estimation of an individual-based SEIR model for evaluating nonpharmaceutical interventions with an application to COVID-19 in the District of Columbia,ABM / IBM,title/keywords: 'individual-based',SEIR family,title/keywords: 'SEIR',2020
+10.1038/s41598-020-80162-y,Social distancing and epidemic resurgence in agent-based susceptible-infectious-recovered models,ABM / IBM,title/keywords: 'agent-based',SIR family,title/keywords: 'susceptible-infect',2021
+10.1016/j.rinp.2021.104433,Socio-demographic and health factors drive the epidemic progression and should guide vaccination strategies for best COVID-19 containment,ABM / IBM,title/keywords: 'Agent-based',SEIR family,RQ1 note: 'SEIRS',2021
+10.1098/rsos.220018,Spatial heterogeneity affects predictions from early-curve fitting of pandemic outbreaks: a case study using population data from Denmark,ABM / IBM,title/keywords: 'agent-based',SEIR family,RQ1 note: 'SEIR',2022
+10.1371/journal.pcbi.1009090,Spatially resolved simulations of the spread of COVID-19 in three European countries,ABM / IBM,RQ1 note: 'agent-based',Other / not stated,no SIR/SEIR wording found,2021
+10.1016/j.imu.2020.100403,"Spatio-temporal simulation of the novel coronavirus (COVID-19) outbreak using the agent-based modeling approach (case study: Urmia, Iran)",ABM / IBM,title/keywords: 'agent-based',SEIR family,title/keywords: 'SEIRD',2020
+10.1016/j.cities.2020.103010,Spread of COVID-19 in China: analysis from a city-based epidemic and mobility model,ABM / IBM,RQ1 note: 'multi-agent',Other / not stated,no SIR/SEIR wording found,2021
+10.3389/fcimb.2025.1547601,Study on the impact of COVID-19 epidemic and agent disease risk simulation model based on individual factors in Xi'an City,ABM / IBM,title/keywords: 'agent',SEIR family,RQ1 note: 'SEIR',2025
+10.1136/bmjopen-2025-104621,Studying COVID-19 transmission in US state prisons using an agent-based modelling approach: a simulation study,ABM / IBM,title/keywords: 'agent-based',SEIR family,RQ1 note: 'Exposed–Infect',2025
+10.1007/978-3-031-08754-7_35,The Importance of Scaling for an Agent Based Model: An Illustrative Case Study with COVID-19 in Zimbabwe,ABM / IBM,title/keywords: 'Agent Based',Other / not stated,no SIR/SEIR wording found,2022
+10.1109/icc45041.2023.10279814,The Interplay of Clustering and Evolution in the Emergence of Epidemics on Networks,ABM / IBM,title/keywords: 'Agent-based',Other / not stated,no SIR/SEIR wording found,2023
+10.2196/90393,Transmission Dominance Under Random-Contact Intensification in Epidemic Networks: Multilayer Contact Network Simulation Study,ABM / IBM,title/keywords: 'agent-based',SEIR family,title/keywords: 'SEIR',2026
+10.1007/s10844-021-00649-6,UTLDR: an agent-based framework for modeling infectious diseases and public interventions,ABM / IBM,title/keywords: 'agent-based',Other / not stated,no SIR/SEIR wording found,2021
+10.1007/978-3-030-94548-0_7,Using Agent-Based Modelling to Understand Advantageous Behaviours Against COVID-19 Transmission in the Built Environment,ABM / IBM,title/keywords: 'Agent-Based',Other / not stated,no SIR/SEIR wording found,2022
+10.1109/tcbb.2020.3018901,Using Symmetry to Enhance the Performance of Agent-Based Epidemic Models,ABM / IBM,title/keywords: 'Agent-Based',Other / not stated,no SIR/SEIR wording found,2022
+10.1038/s41598-022-15605-9,Using multiagent modeling to forecast the spatiotemporal development of the COVID-19 pandemic in Poland,ABM / IBM,title/keywords: 'agent model',SEIR family,RQ1 note: 'SEIR',2022
+10.23919/annsim52504.2021.9552046,A Modeling and Simulation Platform for Space-Based Compartmental Modeling of Pandemic Spread,Compartmental,title/keywords: 'Compartment',SIR family,RQ1 note: 'SIRD',2021
+10.1109/wsc48552.2020.9383869,Anomalous Transport of Infectious Diseases in Structured Populations,Compartmental,RQ1 note: 'SIR',SIR family,RQ1 note: 'SIR',2020
+10.3389/fams.2021.650716,"Monitoring and Forecasting COVID-19: Heuristic Regression, Susceptible-Infected-Removed Model and, Spatial Stochastic",Compartmental,title/keywords: 'Susceptible-Infect',SIR family,title/keywords: 'Susceptible-Infect',2021
+10.1007/s41403-020-00197-5,An Agent-Based Digital Twin for Exploring Localized Non-pharmaceutical Interventions to Control COVID-19 Pandemic,Digital Twin,title/keywords: 'Digital Twin',Other / not stated,no SIR/SEIR wording found,2021
+10.1371/journal.pmed.1005172,Assessing spatial transmission risk of respiratory infectious diseases across cities of different socioeconomic tiers in China: A modelling study,Digital Twin,RQ1 note: 'digital twin',Other / not stated,no SIR/SEIR wording found,2026
+10.1038/s41598-025-32962-3,Blockchain and digital twin integration for predictive and secure pandemic alerting,Digital Twin,title/keywords: 'digital twin',Other / not stated,no SIR/SEIR wording found,2025
+10.1007/s40747-024-01683-x,CitySEIRCast: an agent-based city digital twin for pandemic analysis and simulation,Digital Twin,title/keywords: 'digital twin',Other / not stated,no SIR/SEIR wording found,2024
+10.1038/s43856-024-00621-9,Digital twin simulation modelling shows that mass testing and local lockdowns effectively controlled COVID-19 in Denmark,Digital Twin,title/keywords: 'Digital twin',Other / not stated,no SIR/SEIR wording found,2024
+10.1038/s41598-023-27711-3,Frequent and unpredictable changes in COVID-19 policies and restrictions reduce the accuracy of model forecasts,Digital Twin,RQ1 note: 'digital twin',Other / not stated,no SIR/SEIR wording found,2023
+10.1016/j.jpdc.2024.104899,Novel multi-cluster workflow system to support real-time HPC-enabled epidemic science: Investigating the impact of vaccine acceptance on COVID-19 spread,Digital Twin,RQ1 note: 'digital twin',Other / not stated,no SIR/SEIR wording found,2024
+10.1186/s12911-026-03523-z,Optimized explainable AI and digital twin for patient flow improvement in ICU during respiratory epidemics,Digital Twin,title/keywords: 'digital twin',Other / not stated,no SIR/SEIR wording found,2026
+10.1109/tps-isa58951.2023.00013,Synthetic Information and Digital Twins for Pandemic Science: Challenges and Opportunities,Digital Twin,title/keywords: 'Digital Twin',SEIR family,RQ1 note: 'SEIAR',2023
+10.1007/978-3-031-21983-2_6,The Social Digital Twin for Liveable Cities: A COVID-19 Case Study,Digital Twin,title/keywords: 'Digital Twin',Other / not stated,no SIR/SEIR wording found,2023
+10.1109/igarss47720.2021.9554875,Deep Reinforcement Learning Interdependent Healthcare Critical Infrastructure Simulation model for Dynamically Varying COVID-19 scenario - A case study of a Metro City,ML / AI,manual override,Other / not stated,no SIR/SEIR wording found,2021
+10.1371/journal.pcbi.1013849,Gaussian process emulation for exploring complex infectious disease models,ML / AI,title/keywords: 'Gaussian process',SEIR family,"RQ1 note: 'susceptible, exposed'",2025
+10.1186/s12919-026-00398-w,Leveraging AI for infectious disease modelling and public health decision making,ML / AI,title/keywords: 'AI',Other / not stated,no SIR/SEIR wording found,2026
+10.1109/icecet63943.2025.11472546,Optimizing Epidemic Response Through AI-Based Predictions: Machine Learning Approaches to Forecasting and Healthcare Resource Distribution,ML / AI,title/keywords: 'AI',SIR family,abstract: 'SIR',2025
+10.1073/pnas.2313171120,A simplicial epidemic model for COVID-19 spread analysis,Network-based,manual override,SIR family,RQ1 note: 'SIR',2024
+10.1007/s13721-022-00385-z,An integrated simulation framework for the prevention and mitigation of pandemics caused by airborne pathogens,Network-based,title/keywords: 'Graph',Other / not stated,no SIR/SEIR wording found,2022
+10.1016/j.idm.2024.08.006,Assessing the impact of disease incidence and immunization on the resilience of complex networks during epidemics,Network-based,title/keywords: 'network',SIR family,RQ1 note: 'SIR',2024
+10.1038/s41598-026-36212-y,Epidemic spread with asymptomatic infectious period in contact adaptive networks,Network-based,title/keywords: 'network',SIR family,abstract: 'SIS',2026
+10.1063/5.0222847,Epidemic spreading on mixing group with face-to-face interaction,Network-based,manual override,SIR family,abstract: 'susceptible-infect',2024
+10.1093/comnet/cnae017,Flexible Bayesian inference on partially observed epidemics,Network-based,title/keywords: 'network',SIR family,RQ1 note: 'SIR',2024
+10.1016/j.dib.2025.112373,High-resolution datasets of synthetic human contact network in 13 countries for infectious disease transmission,Network-based,title/keywords: 'network',Other / not stated,no SIR/SEIR wording found,2025
+10.1109/tnse.2020.2987771,Network Reconstruction and Prediction of Epidemic Outbreaks for General Group-Based Compartmental Epidemic Models,Network-based,title/keywords: 'Network',Other / not stated,no SIR/SEIR wording found,2020
+10.1109/ieem58616.2023.10406839,Prediction Model for Infectious Disease Outbreak Tree in Social Contact Networks,Network-based,title/keywords: 'Network',SEIR family,abstract: 'exposed to infect',2023
+10.1016/j.physa.2022.128246,Transmission characteristic and dynamic analysis of COVID-19 on contact network with Tianjin city in China,Network-based,title/keywords: 'network',SEIR family,"RQ3 note: 'exposed, infect'",2022
+10.1007/978-3-031-20429-6_53,A Review of Agent-Based Model Simulation for Covid 19 Spread,Review / Survey,title says review/survey,Other / not stated,no SIR/SEIR wording found,2023
+10.1016/j.imed.2023.01.002,"Big data technology in infectious diseases modeling, simulation, and prediction after the COVID-19 outbreak",Review / Survey,manual override,Other / not stated,no SIR/SEIR wording found,2023
+10.1016/j.physrep.2020.07.005,"COVID-19 and SARS-CoV-2. Modeling the present, looking at the future",Review / Survey,manual override,SEIR family,RQ1 note: 'Exposed–Infect',2020
+10.1017/s0950268826102118,Ethnic inequities in mathematical models for respiratory infectious disease: A systematic review,Review / Survey,title says review/survey,Other / not stated,no SIR/SEIR wording found,2026
+10.3389/fpubh.2022.1033432,Simulation and forecasting models of COVID-19 taking into account spatio-temporal dynamic characteristics: A review,Review / Survey,title says review/survey,SEIR family,RQ1 note: 'Exposed–Infect',2022
+10.1186/s40249-025-01378-6,"Social, mobility and contact networks in shaping health behaviours and infectious disease dynamics: a scoping review",Review / Survey,title says review/survey,SEIR family,RQ1 note: 'Exposed–Infect',2025

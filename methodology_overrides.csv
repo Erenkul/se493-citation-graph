@@ -1,5 +1,6 @@
-# doi,methodology   (hand corrections; the build script reads this file. Allowed values:
-# ABM / IBM, Digital Twin, Network-based, SEIR family, SIR family, Compartmental (other), ML / AI, Review / Survey, Other / Hybrid)
+# doi,methodology[,epidemic_model]   (hand corrections; the build script reads this file; leave a field empty to keep the rule's choice)
+# methodology: ABM / IBM, Digital Twin, Network-based, Compartmental, ML / AI, Review / Survey, Other / Hybrid
+# epidemic_model: SEIR family, SIR family, Other / not stated
 10.1073/pnas.2313171120,Network-based
 10.1016/j.physrep.2020.07.005,Review / Survey
 10.1016/j.imed.2023.01.002,Review / Survey

@@ -14,8 +14,13 @@
 - Network-based: 10
 - Review / Survey: 6
 - ML / AI: 4
-- SIR family: 2
-- Compartmental (other): 1
+- Compartmental: 3
+
+## Reviewed papers by epidemic model (independent of the approach above)
+
+- Other / not stated: 87
+- SEIR family: 40
+- SIR family: 17
 
 ## Most-cited references (by reviewed papers in our set)
 

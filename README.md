@@ -6,7 +6,7 @@ Literatür taramamızdaki (enfeksiyon hastalıklarının yayılımının modelle
 144 makalenin kimlere atıf yaptığını gösteren grafik. Makalelerimizin hangi temel çalışmalara dayandığını
 ve birbirine nasıl bağlandığını gösteriyor; rapordaki RQ1 tartışmasını desteklemek için hazırlandı.
 
-![Atıf grafiği: en az iki makalemizin atıf yaptığı kaynaklar](report/citation_graph_shared_refs.png)
+![Atıf grafiği: en az iki makalemizin atıf yaptığı kaynaklar, yaklaşıma göre renkli](report/citation_graph_shared_refs.png)
 
 ## Ekip
 
@@ -27,22 +27,38 @@ kuralları (renkli/gri noktalar, büyüklük, DOI ve başlıkla eşleştirme) Ze
 
 | Öğe | Anlamı |
 |---|---|
-| Renkli nokta | İncelediğimiz 144 makaleden biri (`Group16_Cited_References.json` içindeki anahtarlar). Renk, makalenin yöntemi. |
+| Renkli nokta | İncelediğimiz 144 makaleden biri (`Group16_Cited_References.json` içindeki anahtarlar). Renk, seçilen sınıflandırma (aşağıda). |
 | Gri, yarı saydam nokta | Makalelerimizin kaynakçasında geçen, ama bizim listemizde olmayan bir çalışma. |
 | Noktanın büyüklüğü | Bizim makalelerimizden kaçının o çalışmaya atıf yaptığı. Büyük nokta = çok atıf. |
 | Çizgi (ok) | Atıf yapan makaleden atıf yapılan çalışmaya doğru. Çizgi rengi atıf yapan makalenin rengi. |
 
-| Renk | Yöntem | Makale sayısı |
+Sol üstteki **Colour by** kutusundan iki renklendirme seçilebilir. İkisi ayrı sorular: bir makale hem ajan tabanlı
+(ABM) hem SEIR olabilir. ABM modelin nasıl kurulduğunu (her insanı tek tek simüle etmek), SEIR ise hastalığın
+hangi aşamalarla modellendiğini (Susceptible → Exposed → Infectious → Recovered) anlatır.
+
+**1. Modelling approach (yaklaşım)**
+
+| Renk | Yaklaşım | Makale sayısı |
 |---|---|---|
 | Yeşil | ABM / IBM (ajan tabanlı, birey tabanlı, çok ajanlı) | 111 |
 | Pembe | Digital Twin (dijital ikiz) | 10 |
 | Mor | Network-based (ağ tabanlı) | 10 |
 | Beyaz | Review / Survey (derleme) | 6 |
 | Mavi | ML / AI | 4 |
-| Turkuaz | SIR family | 2 |
-| Sarı | Compartmental (diğer kompartman modelleri) | 1 |
+| Sarı | Compartmental (denklem tabanlı SIR/SEIR ve benzeri) | 3 |
 
 ABM'nin baskın olması beklenen bir sonuç: arama sorgularımız ajan tabanlı ve mekânsal modellere odaklıydı.
+
+**2. Epidemic model (hastalık modeli)**
+
+| Renk | Hastalık modeli | Makale sayısı |
+|---|---|---|
+| Turuncu | SEIR ailesi (SEIR, SEIRS, SEIAR, SEIRD, SEIRV, SECIR…) | 40 |
+| Turkuaz | SIR ailesi (SIR, SIRS, SIRD, SIS) | 17 |
+| Beyaz | Diğer ya da belirtilmemiş | 87 |
+
+"Belirtilmemiş", başlıkta, anahtar kelimelerde, RQ1/RQ3 notlarında ve özette SIR/SEIR adının geçmediği anlamına gelir;
+makalenin tam metninde yine de böyle bir model kullanılıyor olabilir.
 
 ## Nasıl kullanılır
 
@@ -69,10 +85,14 @@ o zaman internet de gerekmez.
      Böylece makalelerimizin birbirine yaptığı 85 atıf görünüyor.
    - Birden fazla makalenin atıf yaptığı ortak bir kaynak tek bir gri nokta oluyor.
    - Bir makalenin kendine yaptığı atıflar (3 tane) çıkarıldı.
-3. **Yöntem renkleri atandı.** JSON'da yöntem bilgisi yok. Her makalenin başlığı ve anahtar kelimeleri,
-   sonra Excel'deki RQ1 notu, anahtar kelime kurallarıyla tarandı
-   (ör. "agent-based", "multi-agent" → ABM; "digital twin" → Digital Twin). İlk eşleşen kural kazanıyor.
-   Altı makale elle düzeltildi (`methodology_overrides.csv`).
+3. **Renkler atandı.** JSON'da yöntem bilgisi yok; iki sınıflandırma anahtar kelime kurallarıyla yapıldı.
+   - *Yaklaşım:* başlık ve anahtar kelimeler, sonra Excel'deki RQ1 notu tarandı
+     (ör. "agent-based", "multi-agent" → ABM; "digital twin" → Digital Twin). İlk eşleşen kural kazanıyor.
+     Altı makale elle düzeltildi (`methodology_overrides.csv`).
+   - *Hastalık modeli:* başlık ve anahtar kelimeler, RQ1 notu, RQ3 notu ve özet sırayla tarandı;
+     SEIR ailesinden bir ad geçiyorsa SEIR, yoksa SIR ailesinden bir ad geçiyorsa SIR.
+     İlk sürümde bu iki şey tek renkte birleşikti ve ABM kuralı önce geldiği için SEIR makaleleri görünmüyordu;
+     Yiğit'in uyarısıyla ayrıldı.
    Her makalenin hangi sınıfa neden girdiği `methodology_assigned.csv` dosyasında.
 4. **Grafik çizildi.** `index.html`, D3.js kütüphanesiyle yerleşimi tarayıcıda hesaplayıp çiziyor.
    Yerleşim her açılışta aynı çıkıyor.
@@ -116,13 +136,14 @@ Tam liste: [`summary.md`](summary.md).
 | `methodology_assigned.csv` | Her makalenin yöntemi ve neden o yönteme atandığı. |
 | `methodology_overrides.csv` | Elle yöntem düzeltmeleri. |
 | `summary.md` | Sayılar ve en çok atıf alanlar listesi. |
-| `report/citation_graph_shared_refs.png` | Rapor için önerilen resim: yalnız en az iki makalemizin atıf yaptığı kaynaklar. |
+| `report/citation_graph_shared_refs.png` | Rapor için önerilen resim: yalnız en az iki makalemizin atıf yaptığı kaynaklar, yaklaşıma göre renkli. |
+| `report/citation_graph_shared_refs_epidemic_model.png` | Aynı resim, hastalık modeline (SIR/SEIR) göre renkli. |
 | `report/citation_graph_all.png` | Tüm kaynaklarla resim. |
 
 ## Değişiklik yapmak
 
-- **Bir makalenin rengi yanlışsa:** `methodology_overrides.csv` dosyasına `doi,yöntem` satırı ekle
-  (yöntem adları dosyanın başında yazıyor), sonra betiği çalıştır.
+- **Bir makalenin rengi yanlışsa:** `methodology_overrides.csv` dosyasına `doi,yaklaşım,hastalık_modeli` satırı ekle
+  (geçerli adlar dosyanın başında yazıyor; değiştirmek istemediğin alanı boş bırak), sonra betiği çalıştır.
 - **Betiği çalıştırmak:** `build_graph.py`, `Group16_Cited_References.json` ve
   `Group16_Literature_Review(2).xlsx` dosyalarını bir üst klasörde arar; bu iki dosya repoda değil,
   SE493 klasörümüzde.
@@ -131,15 +152,15 @@ Tam liste: [`summary.md`](summary.md).
   python build_graph.py
   ```
 - **Rapor resmini yeniden almak:** tarayıcıda `index.html?export=1&min=2` adresini aç ve ekran görüntüsü al
-  (`min=1` tüm kaynaklar demek). Chrome ile tek komutta:
+  (`min=1` tüm kaynaklar demek; `&color=model` eklersen hastalık modeline göre renklenir). Chrome ile tek komutta:
   ```
   chrome --headless=new --force-device-scale-factor=2 --window-size=2400,1600 --virtual-time-budget=60000 --screenshot=graf.png "https://erenkul.github.io/se493-citation-graph/?export=1&min=2"
   ```
 
 ## Sınırlar
 
-- Yöntem renkleri anahtar kelime kurallarıyla atandı. Bir makale birden çok yöntem kullanıyorsa
-  (ör. ajan tabanlı bir SEIR modeli) ilk eşleşen kural kazanıyor; yanlış görülen olursa düzeltme dosyasına eklenebilir.
+- Renkler anahtar kelime kurallarıyla atandı, makalelerin tam metni okunmadı. Her sınıflandırmada bir makale tek
+  sınıfa giriyor (ör. hem ağ hem ajan tabanlı bir model "ABM" sayılır); yanlış görülen olursa düzeltme dosyasına eklenebilir.
 - Grafik yalnız JSON'daki kaynakçalara dayanıyor; kaynakçası eksik çekilmiş bir makalenin atıfları da eksik görünür.
 - Başlık eşleştirmesi yalnız yeterince uzun başlıklarda yapılıyor (kısa, genel başlıklar yanlışlıkla birleşmesin diye).
   DOI'si farklı yazılmış ve başlığı çok kısa olan aynı kaynak iki ayrı nokta olarak kalabilir.

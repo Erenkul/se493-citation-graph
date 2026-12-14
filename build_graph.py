@@ -32,10 +32,9 @@ CLASSES = [
     ("ABM / IBM", r"agent[- ]based|multi[- ]agent|individual[- ]based|agent model|agent simulation|"
                   r"\bagents?\b|\babm\b|microsimulation|individual-level"),
     ("Network-based", r"network|simplicial|graph|percolation|hypergraph"),
-    ("SEIR family", r"\bseir|\bseirs\b|\bseiar|\bseird|\bseirv|\bseqi|\bseaird|\bsecir|susceptible[- ]exposed"),
-    ("SIR family", r"\bsir\b|\bsird\b|\bsis\b|\bsirs\b|susceptible[- ]infect"),
-    ("Compartmental (other)", r"compartment|metapopulation|markov|differential equation|mckendrick|\bpde\b|"
-                              r"cellular automat|kermack"),
+    ("Compartmental", r"\bseir|\bseiar|\bseird|\bseirv|\bseqi|\bseaird|\bsecir|susceptible[- ]exposed|"
+                      r"\bsir\b|\bsird\b|\bsis\b|\bsirs\b|susceptible[- ]infect|compartment|metapopulation|"
+                      r"markov|differential equation|mckendrick|\bpde\b|cellular automat|kermack"),
     ("ML / AI", r"machine learning|deep learning|neural|reinforcement learning|artificial intelligence|"
                 r"\bai\b|ai-|gaussian process|xgboost|\bpinn\b|lstm|emulat"),
 ]
@@ -44,13 +43,21 @@ COLORS = {
     "ABM / IBM": "#4ade80",
     "Digital Twin": "#f472b6",
     "Network-based": "#a78bfa",
-    "SEIR family": "#fb923c",
-    "SIR family": "#22d3ee",
-    "Compartmental (other)": "#facc15",
+    "Compartmental": "#facc15",
     "ML / AI": "#60a5fa",
     "Review / Survey": "#e2e8f0",
     "Other / Hybrid": "#f87171",
 }
+
+
+# Second axis, independent of the approach: the disease states the model uses.
+# An agent-based model can also be an SEIR model, so this is read on its own.
+MODELS = [
+    ("SEIR family", r"\bseir\w*|\bseiar|\bseird|\bseirv|\bsecir|\bseqi\w*|\bseaird|susceptible[- ,]+exposed|"
+                    r"exposed[- ,]+infectious|\bexposed\b.{0,40}\binfect"),
+    ("SIR family", r"\bsir\b|\bsird\b|\bsirs\b|\bsis\b|susceptible[- ,]+infect"),
+]
+MODEL_COLORS = {"SEIR family": "#fb923c", "SIR family": "#22d3ee", "Other / not stated": "#e2e8f0"}
 
 
 def norm_doi(s):
@@ -74,7 +81,7 @@ def split_entry(entry):
 
 
 def read_excel():
-    """DOI -> (year, keywords, rq1)."""
+    """DOI -> (year, keywords, rq1, rq3, abstract)."""
     try:
         import openpyxl
     except ImportError:
@@ -88,9 +95,19 @@ def read_excel():
             continue
         doi = norm_doi(row[7] or "")
         year = int(row[4]) if isinstance(row[4], (int, float)) else None
-        out[doi] = (year, str(row[5] or ""), str(row[10] or ""))
+        out[doi] = (year, str(row[5] or ""), str(row[10] or ""), str(row[12] or ""), str(row[6] or ""))
         out["t:" + norm_title(str(row[3]))] = out[doi]
     return out
+
+
+def classify_model(title, keywords, rq1, rq3, abstract):
+    for name, pat in MODELS:
+        for text, where in ((title + " ; " + keywords, "title/keywords"), (rq1, "RQ1 note"), (rq3, "RQ3 note"),
+                            (abstract, "abstract")):
+            m = re.search(pat, text, re.I)
+            if m:
+                return name, f"{where}: '{m.group(0)}'"
+    return "Other / not stated", "no SIR/SEIR wording found"
 
 
 def classify(title, keywords, rq1):
@@ -111,7 +128,7 @@ def main():
     if OVERRIDES.exists():
         for row in csv.reader(OVERRIDES.open(encoding="utf-8")):
             if len(row) >= 2 and row[0].strip() and not row[0].startswith("#"):
-                overrides[norm_doi(row[0])] = row[1].strip()
+                overrides[norm_doi(row[0])] = [c.strip() for c in row[1:]]
 
     nodes, by_doi, by_title = [], {}, {}
 
@@ -141,13 +158,18 @@ def main():
         if find(title, doi) is not None:
             key_ids[key] = find(title, doi)
             continue
-        year, kw, rq1 = excel.get(doi) or excel.get("t:" + norm_title(title)) or (None, "", "")
+        year, kw, rq1, rq3, abstract = (excel.get(doi) or excel.get("t:" + norm_title(title))
+                                         or (None, "", "", "", ""))
         method, why = classify(title, kw, rq1)
-        if doi in overrides:
-            method, why = overrides[doi], "manual override"
-        key_ids[key] = add({"title": title, "doi": doi, "kind": "key", "method": method,
+        model, mwhy = classify_model(title, kw, rq1, rq3, abstract)
+        ov = overrides.get(doi, [])
+        if len(ov) >= 1 and ov[0]:
+            method, why = ov[0], "manual override"
+        if len(ov) >= 2 and ov[1]:
+            model, mwhy = ov[1], "manual override"
+        key_ids[key] = add({"title": title, "doi": doi, "kind": "key", "method": method, "model": model,
                             "year": year, "refs": 0, "na": not isinstance(raw[key], list)})
-        assigned.append((doi, title, method, why, year))
+        assigned.append((doi, title, method, why, model, mwhy, year))
 
     # 2) references: link to an existing key or to one shared gray node
     edges = set()
@@ -177,6 +199,7 @@ def main():
 
     data = {
         "colors": COLORS,
+        "modelColors": MODEL_COLORS,
         "nodes": nodes,
         "links": [{"source": s, "target": t} for s, t in sorted(edges)],
     }
@@ -186,15 +209,16 @@ def main():
 
     with (HERE / "methodology_assigned.csv").open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
-        w.writerow(["doi", "title", "methodology", "reason", "year"])
+        w.writerow(["doi", "title", "methodology", "reason", "epidemic_model", "model_reason", "year"])
         w.writerows(sorted(assigned, key=lambda r: (r[2], r[1])))
 
     keys = [n for n in nodes if n["kind"] == "key"]
     ext = [n for n in nodes if n["kind"] == "ext"]
     k2k = [(s, t) for s, t in edges if nodes[t]["kind"] == "key"]
-    counts = defaultdict(int)
+    counts, mcounts = defaultdict(int), defaultdict(int)
     for n in keys:
         counts[n["method"]] += 1
+        mcounts[n["model"]] += 1
     lines = [
         "# Citation graph: numbers",
         "",
@@ -209,6 +233,8 @@ def main():
         "",
     ]
     lines += [f"- {m}: {c}" for m, c in sorted(counts.items(), key=lambda x: -x[1])]
+    lines += ["", "## Reviewed papers by epidemic model (independent of the approach above)", ""]
+    lines += [f"- {m}: {c}" for m, c in sorted(mcounts.items(), key=lambda x: -x[1])]
     lines += ["", "## Most-cited references (by reviewed papers in our set)", "",
               "| # | Times cited | Reference | DOI | In our set |", "|---|---|---|---|---|"]
     top = sorted(nodes, key=lambda n: -n["c"])[:20]
@@ -221,6 +247,7 @@ def main():
     (HERE / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"keys {len(keys)}, external {len(ext)}, edges {len(edges)}, key->key {len(k2k)}, self {self_cites}")
     print(dict(counts))
+    print(dict(mcounts))
 
 
 if __name__ == "__main__":
