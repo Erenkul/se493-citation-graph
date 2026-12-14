@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Citation Graph – Group 16 Literature Review</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <style>
   :root { --bg:#0b0d12; --panel:rgba(18,21,29,.92); --line:#2a2f3c; --text:#e6e8ee; --dim:#9aa1b2; }
   * { box-sizing:border-box; }
   html,body { margin:0; height:100%; background:var(--bg); color:var(--text);
     font:14px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; overflow:hidden; }
-  canvas { display:block; cursor:grab; }
+  canvas { display:block; cursor:grab; touch-action:none; }
   canvas.drag { cursor:grabbing; }
   .panel { position:absolute; background:var(--panel); border:1px solid var(--line); border-radius:12px;
     padding:14px 16px; backdrop-filter:blur(6px); }
@@ -49,6 +49,36 @@
   body.export #exportTitle { display:block; }
   #exportTitle h1 { margin:0; font-size:26px; }
   #exportTitle div { color:var(--dim); font-size:15px; margin-top:4px; }
+  #top .head { display:flex; align-items:center; gap:8px; }
+  #top .head h1 { flex:1; }
+  #filtersToggle, #legendToggle { display:none; }
+  #info .close { position:absolute; right:8px; top:6px; background:none; border:none; color:var(--dim);
+    font-size:22px; line-height:1; padding:4px 8px; }
+  #info h2 { padding-right:28px; }
+
+  /* phones: compact top bar with a Filters button, legend behind a button, details as a bottom sheet */
+  @media (max-width: 700px) {
+    #top { left:8px; right:8px; top:8px; width:auto; padding:10px 12px; }
+    #top h1 { font-size:15px; }
+    #top .sub { font-size:11.5px; margin:2px 0 8px; }
+    #top input[type=search], #mode { font-size:16px !important; }
+    #top .more { display:none; }
+    #top.open .more { display:block; }
+    #filtersToggle { display:inline-block; }
+    .row { font-size:14px; }
+    .row input[type=checkbox] { width:18px; height:18px; vertical-align:-3px; }
+    button { padding:8px 12px; font-size:14px; }
+    #legend { left:8px; right:auto; bottom:8px; min-width:0; max-width:calc(100% - 16px); padding:6px 8px; }
+    #legendToggle { display:block; width:100%; }
+    #legend:not(.open) #legendBody { display:none; }
+    #legend.open #legendBody { margin-top:6px; }
+    #legend .item { font-size:14px; padding:5px 4px; }
+    #info { left:0; right:0; top:auto; bottom:0; width:auto; max-height:52vh; border-radius:16px 16px 0 0;
+      padding:14px 16px calc(14px + env(safe-area-inset-bottom)); }
+    #info li { margin:6px 0; font-size:13.5px; }
+    body.info-open #legend { display:none; }
+    #tip { display:none !important; }
+  }
 </style>
 </head>
 <body>
@@ -60,14 +90,15 @@
 </div>
 
 <div id="top" class="panel">
-  <h1>Citation Graph</h1>
+  <div class="head"><h1>Citation Graph</h1><button id="filtersToggle">Filters ▾</button></div>
   <div class="sub" id="stats"></div>
-  <div class="row" style="margin:0 0 10px"><span style="white-space:nowrap">Colour by</span>
+  <input type="search" id="q" placeholder="Search title or DOI…">
+  <div class="more">
+  <div class="row"><span style="white-space:nowrap">Colour by</span>
     <select id="mode" style="flex:1;min-width:0;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:#0f1219;color:var(--text);font:inherit">
       <option value="method">Approach (ABM, digital twin…)</option>
       <option value="model">Epidemic model (SIR, SEIR)</option>
     </select></div>
-  <input type="search" id="q" placeholder="Search title or DOI…">
   <div class="row">Gray refs cited by ≥ <input type="range" id="min" min="1" max="10" value="1"><b id="minv">1</b></div>
   <div class="row">
     <label><input type="checkbox" id="lbl" checked> Labels</label>
@@ -76,10 +107,11 @@
     <button id="fit">Fit</button>
     <button id="png">PNG</button>
   </div>
+  </div>
 </div>
 
 <div id="info" class="panel"></div>
-<div id="legend" class="panel"></div>
+<div id="legend" class="panel"><button id="legendToggle">Legend ▴</button><div id="legendBody"></div></div>
 <div id="tip"></div>
 
 <script src="lib/d3.v7.min.js"></script>
@@ -89,6 +121,8 @@
 (() => {
   const P = new URLSearchParams(location.search);
   const EXPORT = P.has("export");
+  const PHONE = !EXPORT && matchMedia("(max-width: 700px)").matches;
+  let touch = matchMedia("(pointer: coarse)").matches;
   const D = window.CITATION_DATA;
   const EXT_FILL = "rgba(160,165,178,0.5)";
   const nodes = D.nodes.map(n => ({ ...n }));
@@ -119,7 +153,7 @@
   });
 
   // ---------- state ----------
-  let minCite = +(P.get("min") || 1);
+  let minCite = +(P.get("min") || (PHONE ? 2 : 1));   // phones start with the lighter, clearer view
   let showLabels = !P.has("nolabels");
   let showArrows = false;
   const hidden = new Set();
@@ -134,7 +168,7 @@
     }
     visNodes = nodes.filter(n => n.vis);
     visLinks = links.filter(l => l.source.vis && l.target.vis);
-    labelPool = visNodes.filter(n => n.c >= 2).sort((a, b) => b.c - a.c).slice(0, EXPORT ? 22 : 30);
+    labelPool = visNodes.filter(n => n.c >= 2).sort((a, b) => b.c - a.c).slice(0, EXPORT ? 22 : (PHONE ? 10 : 30));
     schedule();
   }
 
@@ -143,7 +177,7 @@
   const ctx = canvas.getContext("2d");
   let W = 0, H = 0, DPR = 1, T = d3.zoomIdentity, pending = false;
   function resize() {
-    DPR = window.devicePixelRatio || 1;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);   // 3x phone screens: 2x is sharp enough and much lighter
     W = innerWidth; H = innerHeight;
     canvas.width = W * DPR; canvas.height = H * DPR;
     canvas.style.width = W + "px"; canvas.style.height = H + "px";
@@ -278,7 +312,7 @@
     ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.lineJoin = "round";
     const boxes = [];
     for (const n of new Set(pool)) {
-      const txt = short(n.title, n === focus ? 70 : 38) + (n.kind === "ext" ? ` (${n.c})` : "");
+      const txt = short(n.title, n === focus && !PHONE ? 70 : (PHONE ? 30 : 38)) + (n.kind === "ext" ? ` (${n.c})` : "");
       const [sx, sy] = T.apply([n.x, n.y]);
       if (sx < -200 || sx > W + 200 || sy < -50 || sy > H + 50) continue;
       const y = sy + RR(n) * T.k + 3, w = ctx.measureText(txt).width;
@@ -307,14 +341,16 @@
   function fit(pad = 40) {
     const vs = visNodes.length ? visNodes : nodes;
     const [x0, x1] = d3.extent(vs, n => n.x), [y0, y1] = d3.extent(vs, n => n.y);
-    const top = EXPORT ? 90 : 0;
-    const k = Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad - top) / (y1 - y0));
-    const t = d3.zoomIdentity.translate(W / 2 - k * (x0 + x1) / 2, top / 2 + H / 2 - k * (y0 + y1) / 2).scale(k);
+    // keep clear of the title (export) or of the top bar and the Legend button (phone)
+    const top = EXPORT ? 90 : (PHONE ? document.getElementById("top").offsetHeight + 8 : 0);
+    const bottom = PHONE ? 56 : 0;
+    const k = Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad - top - bottom) / (y1 - y0));
+    const t = d3.zoomIdentity.translate(W / 2 - k * (x0 + x1) / 2, (top - bottom) / 2 + H / 2 - k * (y0 + y1) / 2).scale(k);
     d3.select(canvas).call(zoom.transform, t);
   }
   function pick(mx, my) {
     const [x, y] = T.invert([mx, my]);
-    const tol = 4 / T.k;
+    const tol = (touch ? 16 : 4) / T.k;   // a finger needs a bigger target
     let best = null, bd = Infinity;
     for (const n of visNodes) {
       const d = Math.hypot(n.x - x, n.y - y) - RR(n);
@@ -341,19 +377,21 @@
     });
   });
   canvas.addEventListener("mouseleave", () => { hovered = null; tip.style.display = "none"; schedule(); });
+  canvas.addEventListener("pointerdown", e => { touch = e.pointerType !== "mouse"; }, { passive: true });
   canvas.addEventListener("click", e => select(pick(e.offsetX, e.offsetY)));
 
   // ---------- info panel ----------
   const info = document.getElementById("info");
   function select(n) {
     selected = n || null;
+    document.body.classList.toggle("info-open", !!n);
     if (!n) { info.style.display = "none"; schedule(); return; }
     const citing = n.citedBy.map(i => byId[i]);
     const cites = out.get(n.id).map(i => byId[i]).sort((a, b) => b.c - a.c);
     const tags = n.kind === "key"
       ? `<span class="tag" style="background:${PALETTES.method[n.method]}">${esc(n.method)}</span> <span class="tag" style="background:${PALETTES.model[n.model]}">${esc(n.model)}</span>`
       : `<span class="tag" style="background:#9aa1b2">External reference</span>`;
-    info.innerHTML = `
+    info.innerHTML = `<button class="close" aria-label="Close">×</button>
       <h2>${esc(n.title)}</h2>
       <div class="meta">${tags}${n.year ? " · " + n.year : ""} ${n.doi ? ` · <a href="https://doi.org/${esc(n.doi)}" target="_blank">${esc(n.doi)}</a>` : ""}</div>
       ${n.na ? `<div class="meta">Reference list was not accessible.</div>` : ""}
@@ -362,18 +400,31 @@
       ${n.kind === "key" ? `<div class="meta" style="margin-top:10px"><b>Cites ${cites.length}</b> references (most-cited first)</div>
       <ul>${cites.slice(0, 40).map(c => `<li data-id="${c.id}" style="color:${c.kind === "key" ? catColor(c) : "#c8ccd6"}">${esc(short(c.title, 90))} <span style="color:#9aa1b2">(${c.c})</span></li>`).join("")}</ul>` : ""}`;
     info.style.display = "block";
+    info.scrollTop = 0;
+    info.querySelector(".close").onclick = () => select(null);
     info.querySelectorAll("li").forEach(li => li.onclick = () => { const m = byId[+li.dataset.id]; select(m); centerOn(m); });
     schedule();
   }
   function centerOn(n) {
     const k = Math.max(T.k, 1.2);
+    const cy = PHONE ? H * 0.27 : H / 2;   // on a phone the details sheet covers the lower half
     d3.select(canvas).transition().duration(500).call(zoom.transform,
-      d3.zoomIdentity.translate(W / 2 - k * n.x, H / 2 - k * n.y).scale(k));
+      d3.zoomIdentity.translate(W / 2 - k * n.x, cy - k * n.y).scale(k));
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
   // ---------- legend ----------
-  const legend = document.getElementById("legend");
+  const legend = document.getElementById("legendBody");
+  document.getElementById("legendToggle").onclick = () => {
+    const box = document.getElementById("legend");
+    box.classList.toggle("open");
+    document.getElementById("legendToggle").textContent = box.classList.contains("open") ? "Legend ▾" : "Legend ▴";
+  };
+  document.getElementById("filtersToggle").onclick = () => {
+    const top = document.getElementById("top");
+    top.classList.toggle("open");
+    document.getElementById("filtersToggle").textContent = top.classList.contains("open") ? "Filters ▴" : "Filters ▾";
+  };
   function renderLegend() {
     const counts = {};
     keys.forEach(n => counts[cat(n)] = (counts[cat(n)] || 0) + 1);
@@ -422,9 +473,14 @@
   }
   renderLegend();
   resize();
-  fit(EXPORT ? 30 : 60);
+  fit(EXPORT ? 30 : (PHONE ? 6 : 60));
   draw();
   if (EXPORT) document.title = "ready";
+  if (P.get("focus")) {   // ?focus=<DOI> opens that paper (a link can point at one paper)
+    const f = P.get("focus").toLowerCase();
+    const n = nodes.find(m => m.doi === f) || byId[+f];
+    if (n) { select(n); centerOn(n); }
+  }
   if (P.has("bench")) {   // ?bench : time 40 full redraws (for checking speed)
     const t0 = performance.now();
     for (let i = 0; i < 40; i++) { T = T.scale(i % 2 ? 1.02 : 1 / 1.02); draw(); }

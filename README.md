@@ -74,6 +74,13 @@ o zaman internet de gerekmez.
 - Sağ alttaki renk listesi: bir yönteme tıklayınca o renk gizlenir.
 - **PNG** düğmesi: ekrandaki görüntüyü resim olarak indirir.
 
+**Telefonda:** iki parmakla yakınlaş, tek parmakla kaydır, bir noktaya dokun. Ayrıntılar alttan açılan panelde,
+× ile kapanır. Renk seçimi, sürgü ve düğmeler üstteki **Filters** düğmesinin, renk listesi alttaki **Legend**
+düğmesinin arkasında. Telefonda grafik, en az iki makalemizin atıf yaptığı kaynaklarla (daha sade) açılır.
+
+**Bir makaleye link vermek:** adresin sonuna `?focus=` ve DOI ekle; sayfa o makale seçili açılır. Örnek:
+https://erenkul.github.io/se493-citation-graph/?focus=10.1371/journal.pcbi.1009149
+
 ## Ne yapıldı
 
 1. **Veri okundu.** `Group16_Cited_References.json` dosyasında her anahtar bir makalemiz ("Başlık | DOI"),
