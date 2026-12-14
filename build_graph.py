@@ -249,6 +249,14 @@ def main():
     print(dict(counts))
     print(dict(mcounts))
 
+    # node positions are computed once here so the page draws at once (needs Node.js)
+    import shutil
+    import subprocess
+    if shutil.which("node"):
+        subprocess.run(["node", "layout.js"], cwd=HERE, check=True)
+    else:
+        print("Node.js not found: positions not precomputed; the page will lay out the graph itself (slower)")
+
 
 if __name__ == "__main__":
     main()

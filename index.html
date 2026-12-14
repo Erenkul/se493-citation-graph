@@ -62,10 +62,10 @@
 <div id="top" class="panel">
   <h1>Citation Graph</h1>
   <div class="sub" id="stats"></div>
-  <div class="row" style="margin:0 0 10px">Colour by
-    <select id="mode" style="flex:1;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:#0f1219;color:var(--text);font:inherit">
-      <option value="method">Modelling approach (ABM, digital twin…)</option>
-      <option value="model">Epidemic model (SIR, SEIR…)</option>
+  <div class="row" style="margin:0 0 10px"><span style="white-space:nowrap">Colour by</span>
+    <select id="mode" style="flex:1;min-width:0;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:#0f1219;color:var(--text);font:inherit">
+      <option value="method">Approach (ABM, digital twin…)</option>
+      <option value="model">Epidemic model (SIR, SEIR)</option>
     </select></div>
   <input type="search" id="q" placeholder="Search title or DOI…">
   <div class="row">Gray refs cited by ≥ <input type="range" id="min" min="1" max="10" value="1"><b id="minv">1</b></div>
@@ -83,19 +83,13 @@
 <div id="tip"></div>
 
 <script src="lib/d3.v7.min.js"></script>
+<script src="lib/layout-core.js"></script>
 <script src="data.js"></script>
 <script>
 (() => {
   const P = new URLSearchParams(location.search);
   const EXPORT = P.has("export");
   const D = window.CITATION_DATA;
-  // two independent colourings: the modelling approach, or the epidemic model (an ABM can also be SEIR)
-  const PALETTES = { method: D.colors, model: D.modelColors };
-  const MODE_NAMES = { method: "modelling approach", model: "epidemic model (SIR / SEIR)" };
-  let mode = P.get("color") === "model" ? "model" : "method";
-  let COLORS = PALETTES[mode];
-  const cat = n => n[mode];
-  const catColor = n => COLORS[cat(n)];
   const EXT_FILL = "rgba(160,165,178,0.5)";
   const nodes = D.nodes.map(n => ({ ...n }));
   const links = D.links.map(l => ({ ...l }));
@@ -104,27 +98,50 @@
   const out = new Map(nodes.map(n => [n.id, []]));
   links.forEach(l => out.get(l.source).push(l.target));
 
-  // radius: by distinct citations from our reviewed set
+  // two independent colourings: the modelling approach, or the epidemic model (an ABM can also be SEIR)
+  const PALETTES = { method: D.colors, model: D.modelColors };
+  const MODE_NAMES = { method: "modelling approach", model: "epidemic model (SIR / SEIR)" };
+  let mode = P.get("color") === "model" ? "model" : "method";
+  let COLORS = PALETTES[mode];
+  const cat = n => n[mode];
+  const catColor = n => COLORS[cat(n)];
+
+  // ---------- positions: precomputed by layout.js; otherwise lay out here (slower) ----------
+  const precomputed = nodes.every(n => typeof n.x === "number");
+  if (precomputed) {
+    nodes.forEach(n => { n.r = CitationLayout.radius(n); });
+    links.forEach(l => { l.source = byId[l.source]; l.target = byId[l.target]; });
+  } else {
+    CitationLayout.layout(d3, nodes, links, 700);
+  }
   nodes.forEach(n => {
-    n.r = n.kind === "key" ? 8 + 4 * Math.sqrt(n.c) : (n.c === 1 ? 2.4 : 2 + 4.4 * Math.sqrt(n.c));
-    n.color = n.kind === "key" ? null : `rgba(170,176,192,${Math.min(0.8, 0.38 + 0.05 * n.c)})`;
+    if (n.kind === "ext") n.fill = `rgba(170,176,192,${Math.min(0.8, 0.38 + 0.05 * n.c).toFixed(2)})`;
   });
 
   // ---------- state ----------
   let minCite = +(P.get("min") || 1);
   let showLabels = !P.has("nolabels");
   let showArrows = false;
-  const hiddenMethods = new Set();
+  const hidden = new Set();
   let selected = null, hovered = null, query = "";
+  let visNodes = [], visLinks = [], labelPool = [];
 
-  const visible = n => n.kind === "key" ? !hiddenMethods.has(cat(n)) : n.c >= minCite &&
-      n.citedBy.some(s => !hiddenMethods.has(cat(byId[s])));
-  const linkVisible = l => visible(l.source) && visible(l.target);
+  // visibility and the label list change only with the filters, so they are worked out here, not per frame
+  function refresh() {
+    for (const n of nodes) {
+      n.vis = n.kind === "key" ? !hidden.has(cat(n))
+        : n.c >= minCite && n.citedBy.some(s => !hidden.has(cat(byId[s])));
+    }
+    visNodes = nodes.filter(n => n.vis);
+    visLinks = links.filter(l => l.source.vis && l.target.vis);
+    labelPool = visNodes.filter(n => n.c >= 2).sort((a, b) => b.c - a.c).slice(0, EXPORT ? 22 : 30);
+    schedule();
+  }
 
   // ---------- canvas ----------
   const canvas = document.getElementById("c");
   const ctx = canvas.getContext("2d");
-  let W = 0, H = 0, DPR = 1;
+  let W = 0, H = 0, DPR = 1, T = d3.zoomIdentity, pending = false;
   function resize() {
     DPR = window.devicePixelRatio || 1;
     W = innerWidth; H = innerHeight;
@@ -132,34 +149,13 @@
     canvas.style.width = W + "px"; canvas.style.height = H + "px";
     draw();
   }
-  let T = d3.zoomIdentity;
+  // at most one draw per screen refresh
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; draw(); });
+  }
 
-  // ---------- layout ----------
-  // deterministic start: reviewed papers on a spiral, refs next to their first citing paper
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  keys.forEach((n, i) => { const r = 38 * Math.sqrt(i + 1); n.x = r * Math.cos(i * golden); n.y = r * Math.sin(i * golden); });
-  nodes.forEach((n, i) => {
-    if (n.kind === "key") return;
-    const s = byId[n.citedBy[0]] || { x: 0, y: 0 };
-    n.x = s.x + 30 * Math.cos(i); n.y = s.y + 30 * Math.sin(i);
-  });
-
-  const sim = d3.forceSimulation(nodes)
-    .force("link", d3.forceLink(links).id(d => d.id)
-      .distance(l => l.target.kind === "key" ? 140 : (l.target.c > 1 ? 95 + l.target.r : 32 + l.source.r))
-      .strength(l => l.target.kind === "ext" && l.target.c === 1 ? 0.9 : 0.25))
-    .force("charge", d3.forceManyBody().strength(n => n.kind === "key" ? -300 : (n.c > 1 ? -70 - 7 * n.c : -9))
-      .distanceMax(900).theta(0.9))
-    .force("collide", d3.forceCollide(n => n.r + (n.kind === "key" ? 9 : (n.c > 1 ? 4 : 1.2))).iterations(2))
-    .force("x", d3.forceX(0).strength(0.045))
-    .force("y", d3.forceY(0).strength(0.045))
-    .stop();
-
-  const WARM = EXPORT ? 700 : 260;
-  for (let i = 0; i < WARM; i++) sim.tick();
-  if (!EXPORT) sim.alpha(0.08).on("tick", draw).restart();
-
-  // ---------- drawing ----------
   function neighbours(n) {
     const s = new Set([n.id]);
     out.get(n.id).forEach(t => s.add(t));
@@ -167,81 +163,131 @@
     return s;
   }
   function matches(n) {
-    if (!query) return false;
-    return n.title.toLowerCase().includes(query) || (n.doi || "").includes(query);
+    return !!query && (n.title.toLowerCase().includes(query) || (n.doi || "").includes(query));
   }
-  const RR = n => n.r * Math.max(1, Math.sqrt(0.5 / T.k));
+  let radiusScale = 1;
+  const RR = n => n.r * radiusScale;
   function short(t, len) { return t.length > len ? t.slice(0, len - 1) + "…" : t; }
+  function hexA(hex, a) {
+    if (!hex || hex[0] !== "#") return `rgba(150,155,168,${a})`;
+    const v = parseInt(hex.slice(1), 16);
+    return `rgba(${v >> 16 & 255},${v >> 8 & 255},${v & 255},${a})`;
+  }
 
+  // ---------- drawing: links and gray nodes are batched, one stroke or fill per colour ----------
   function draw() {
     if (!W) return;
+    radiusScale = Math.max(1, Math.sqrt(0.5 / T.k));
+    const lw = 1 / Math.sqrt(T.k);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.fillStyle = "#0b0d12"; ctx.fillRect(0, 0, W, H);
     ctx.translate(T.x, T.y); ctx.scale(T.k, T.k);
 
     const focus = selected || hovered;
     const nb = focus ? neighbours(focus) : null;
-    const anyQuery = !!query;
+    const dim = nb ? 0.06 : (query ? 0.35 : 1);
 
-    // links
-    ctx.lineWidth = 0.6 / Math.sqrt(T.k);
-    for (const l of links) {
-      if (!linkVisible(l)) continue;
-      const s = l.source, t = l.target;
-      const on = nb && nb.has(s.id) && nb.has(t.id) && (s === focus || t === focus);
-      let a = t.kind === "key" ? 0.55 : (t.c > 1 ? 0.22 : 0.12);
-      if (nb) a = on ? 0.85 : 0.03;
-      if (anyQuery && !nb) a *= 0.35;
-      ctx.strokeStyle = hexA(catColor(s), a);
-      ctx.lineWidth = (on ? 1.4 : (t.kind === "key" ? 1.1 : 0.6)) / Math.sqrt(T.k);
-      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(t.x, t.y); ctx.stroke();
-      if ((showArrows || on) && (T.k > 0.9 || on)) arrow(s, t, hexA(catColor(s), Math.min(1, a + 0.2)));
+    // links grouped by (colour of the citing paper, kind of target)
+    const groups = new Map();
+    for (const l of visLinks) {
+      const t = l.target;
+      const kind = t.kind === "key" ? 0 : (t.c > 1 ? 1 : 2);
+      const k = catColor(l.source) + kind;
+      let g = groups.get(k);
+      if (!g) groups.set(k, g = { color: catColor(l.source), kind, list: [] });
+      g.list.push(l);
+    }
+    const A = [0.55, 0.22, 0.12], LW = [1.1, 0.6, 0.6];
+    for (const g of groups.values()) {
+      ctx.strokeStyle = hexA(g.color, A[g.kind] * dim);
+      ctx.lineWidth = LW[g.kind] * lw;
+      ctx.beginPath();
+      for (const l of g.list) { ctx.moveTo(l.source.x, l.source.y); ctx.lineTo(l.target.x, l.target.y); }
+      ctx.stroke();
+    }
+    if (showArrows && T.k > 0.9 && !nb) {
+      for (const l of visLinks) arrow(l.source, l.target, hexA(catColor(l.source), 0.5 * dim));
+    }
+    if (nb) {   // the focused node's own links on top, bright and with arrows
+      ctx.lineWidth = 1.4 * lw;
+      for (const l of visLinks) {
+        if (l.source !== focus && l.target !== focus) continue;
+        const c = hexA(catColor(l.source), 0.85);
+        ctx.strokeStyle = c;
+        ctx.beginPath(); ctx.moveTo(l.source.x, l.source.y); ctx.lineTo(l.target.x, l.target.y); ctx.stroke();
+        arrow(l.source, l.target, c);
+      }
     }
 
-    // nodes: gray first, then coloured
-    for (const pass of ["ext", "key"]) {
-      for (const n of nodes) {
-        if (n.kind !== pass || !visible(n)) continue;
-        let alpha = 1;
-        if (nb && !nb.has(n.id)) alpha = 0.12;
-        if (anyQuery && !matches(n) && !nb) alpha = 0.15;
-        ctx.globalAlpha = alpha;
+    // gray nodes, one fill per opacity level
+    const fills = new Map();
+    for (const n of visNodes) {
+      if (n.kind !== "ext") continue;
+      let a = fills.get(n.fill);
+      if (!a) fills.set(n.fill, a = []);
+      a.push(n);
+    }
+    ctx.globalAlpha = dim < 1 ? Math.max(dim, 0.12) : 1;
+    for (const [fill, list] of fills) {
+      ctx.fillStyle = fill; ctx.beginPath();
+      for (const n of list) { const r = RR(n); ctx.moveTo(n.x + r, n.y); ctx.arc(n.x, n.y, r, 0, 2 * Math.PI); }
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.lineWidth = 1.2 * lw; ctx.strokeStyle = "rgba(225,230,240,.55)";
+    ctx.beginPath();
+    for (const n of visNodes) {
+      if (n.kind === "ext" && n.c >= 5 && (!nb || nb.has(n.id))) { const r = RR(n); ctx.moveTo(n.x + r, n.y); ctx.arc(n.x, n.y, r, 0, 2 * Math.PI); }
+    }
+    ctx.stroke();
+
+    // highlighted gray nodes (neighbours or search hits) drawn again at full strength
+    if (nb || query) {
+      for (const n of visNodes) {
+        if (n.kind !== "ext" || !((nb && nb.has(n.id)) || matches(n))) continue;
         ctx.beginPath(); ctx.arc(n.x, n.y, RR(n), 0, 2 * Math.PI);
-        ctx.fillStyle = n.kind === "key" ? catColor(n) : n.color; ctx.fill();
-        if (n.kind === "ext" && n.c >= 5) { ctx.lineWidth = 1.2 / Math.sqrt(T.k); ctx.strokeStyle = "rgba(225,230,240,.55)"; ctx.stroke(); }
-        if (n.kind === "key") {
-          ctx.lineWidth = 1.2 / Math.sqrt(T.k); ctx.strokeStyle = "rgba(11,13,18,.9)"; ctx.stroke();
-          if (n.na) { ctx.setLineDash([2, 2]); ctx.strokeStyle = "#fff"; ctx.stroke(); ctx.setLineDash([]); }
-        }
-        if (n === focus || (anyQuery && matches(n))) {
-          ctx.lineWidth = 2.2 / Math.sqrt(T.k); ctx.strokeStyle = "#fff"; ctx.stroke();
-        }
+        ctx.fillStyle = n.fill; ctx.fill();
+        if (n === focus || matches(n)) { ctx.lineWidth = 2.2 * lw; ctx.strokeStyle = "#fff"; ctx.stroke(); }
       }
+    }
+
+    // coloured nodes (144) one by one
+    for (const n of visNodes) {
+      if (n.kind !== "key") continue;
+      const on = (!nb && !query) || (nb && nb.has(n.id)) || matches(n);
+      ctx.globalAlpha = on ? 1 : (nb ? 0.12 : 0.15);
+      ctx.beginPath(); ctx.arc(n.x, n.y, RR(n), 0, 2 * Math.PI);
+      ctx.fillStyle = catColor(n); ctx.fill();
+      ctx.lineWidth = 1.2 * lw; ctx.strokeStyle = "rgba(11,13,18,.9)"; ctx.stroke();
+      if (n.na) { ctx.setLineDash([2, 2]); ctx.strokeStyle = "#fff"; ctx.stroke(); ctx.setLineDash([]); }
+      if (n === focus || matches(n)) { ctx.lineWidth = 2.2 * lw; ctx.strokeStyle = "#fff"; ctx.stroke(); }
     }
     ctx.globalAlpha = 1;
 
-    // labels
-    if (showLabels) {
-      // greedy placement: most-cited first, a label is skipped if it would overlap one already drawn
-      let pool = nodes.filter(n => visible(n) && n.c >= 2).sort((a, b) => b.c - a.c).slice(0, EXPORT ? 22 : 30);
-      if (anyQuery) pool = nodes.filter(matches).concat(pool);
-      if (focus) pool = [focus].concat(nb ? pool.filter(n => nb.has(n.id)) : pool);
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      const fs = EXPORT ? 15 : 12;
-      ctx.font = `600 ${fs}px "Segoe UI", system-ui, sans-serif`;
-      ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.lineJoin = "round";
-      const boxes = [];
-      for (const n of new Set(pool)) {
-        const txt = short(n.title, n === focus ? 70 : 38) + (n.kind === "ext" ? ` (${n.c})` : "");
-        const [sx, sy] = T.apply([n.x, n.y]);
-        const y = sy + RR(n) * T.k + 3, w = ctx.measureText(txt).width;
-        const b = [sx - w / 2 - 3, y - 2, sx + w / 2 + 3, y + fs + 2];
-        if (n !== focus && boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) continue;
-        boxes.push(b);
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = "rgba(11,13,18,.95)"; ctx.strokeText(txt, sx, y);
-        ctx.fillStyle = n.kind === "key" ? catColor(n) : "#e6e8ee"; ctx.fillText(txt, sx, y);
-      }
+    if (showLabels) drawLabels(focus, nb);
+  }
+
+  // labels in screen space; most-cited first, a label is skipped if it would overlap one already drawn
+  function drawLabels(focus, nb) {
+    let pool = labelPool;
+    if (query) pool = visNodes.filter(matches).slice(0, 40).concat(pool);
+    if (focus) pool = [focus].concat(nb ? pool.filter(n => nb.has(n.id)) : pool);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const fs = EXPORT ? 15 : 12;
+    ctx.font = `600 ${fs}px "Segoe UI", system-ui, sans-serif`;
+    ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.lineJoin = "round";
+    const boxes = [];
+    for (const n of new Set(pool)) {
+      const txt = short(n.title, n === focus ? 70 : 38) + (n.kind === "ext" ? ` (${n.c})` : "");
+      const [sx, sy] = T.apply([n.x, n.y]);
+      if (sx < -200 || sx > W + 200 || sy < -50 || sy > H + 50) continue;
+      const y = sy + RR(n) * T.k + 3, w = ctx.measureText(txt).width;
+      const b = [sx - w / 2 - 3, y - 2, sx + w / 2 + 3, y + fs + 2];
+      if (n !== focus && boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) continue;
+      boxes.push(b);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "rgba(11,13,18,.95)"; ctx.strokeText(txt, sx, y);
+      ctx.fillStyle = n.kind === "key" ? catColor(n) : "#e6e8ee"; ctx.fillText(txt, sx, y);
     }
   }
   function arrow(s, t, col) {
@@ -254,17 +300,12 @@
     ctx.lineTo(ex - ux * sz + uy * sz * 0.55, ey - uy * sz - ux * sz * 0.55);
     ctx.fill();
   }
-  function hexA(hex, a) {
-    if (!hex || hex[0] !== "#") return `rgba(150,155,168,${a})`;
-    const v = parseInt(hex.slice(1), 16);
-    return `rgba(${v >> 16 & 255},${v >> 8 & 255},${v & 255},${a})`;
-  }
 
   // ---------- zoom / pan / pick ----------
-  const zoom = d3.zoom().scaleExtent([0.05, 12]).on("zoom", e => { T = e.transform; draw(); });
+  const zoom = d3.zoom().scaleExtent([0.05, 12]).on("zoom", e => { T = e.transform; schedule(); });
   d3.select(canvas).call(zoom).on("dblclick.zoom", null);
-  function fit(pad = 40, onlyVisible = true) {
-    const vs = nodes.filter(n => !onlyVisible || visible(n));
+  function fit(pad = 40) {
+    const vs = visNodes.length ? visNodes : nodes;
     const [x0, x1] = d3.extent(vs, n => n.x), [y0, y1] = d3.extent(vs, n => n.y);
     const top = EXPORT ? 90 : 0;
     const k = Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad - top) / (y1 - y0));
@@ -273,41 +314,48 @@
   }
   function pick(mx, my) {
     const [x, y] = T.invert([mx, my]);
+    const tol = 4 / T.k;
     let best = null, bd = Infinity;
-    for (const n of nodes) {
-      if (!visible(n)) continue;
+    for (const n of visNodes) {
       const d = Math.hypot(n.x - x, n.y - y) - RR(n);
-      const tol = 4 / T.k;
       if (d < tol && d < bd) { bd = d; best = n; }
     }
     return best;
   }
   const tip = document.getElementById("tip");
+  let lastMove = null, moveQueued = false;
   canvas.addEventListener("mousemove", e => {
-    const n = pick(e.offsetX, e.offsetY);
-    if (n !== hovered) { hovered = n; draw(); }
-    if (n) {
-      tip.style.display = "block";
-      tip.style.left = Math.min(e.clientX + 14, innerWidth - 380) + "px";
-      tip.style.top = (e.clientY + 14) + "px";
-      tip.innerHTML = `<b>${esc(n.title)}</b><div class="c">${n.kind === "key" ? esc(n.method) + " · " + esc(n.model) + (n.year ? " · " + n.year : "") : "External reference"} · cited by ${n.c} reviewed paper${n.c === 1 ? "" : "s"}${n.kind === "key" ? " · cites " + n.refs : ""}</div>`;
-    } else tip.style.display = "none";
+    lastMove = e;
+    if (moveQueued) return;
+    moveQueued = true;
+    requestAnimationFrame(() => {
+      moveQueued = false;
+      const ev = lastMove, n = pick(ev.offsetX, ev.offsetY);
+      if (n !== hovered) { hovered = n; schedule(); }
+      if (n) {
+        tip.style.display = "block";
+        tip.style.left = Math.min(ev.clientX + 14, innerWidth - 380) + "px";
+        tip.style.top = (ev.clientY + 14) + "px";
+        tip.innerHTML = `<b>${esc(n.title)}</b><div class="c">${n.kind === "key" ? esc(n.method) + " · " + esc(n.model) + (n.year ? " · " + n.year : "") : "External reference"} · cited by ${n.c} reviewed paper${n.c === 1 ? "" : "s"}${n.kind === "key" ? " · cites " + n.refs : ""}</div>`;
+      } else tip.style.display = "none";
+    });
   });
-  canvas.addEventListener("mouseleave", () => { hovered = null; tip.style.display = "none"; draw(); });
+  canvas.addEventListener("mouseleave", () => { hovered = null; tip.style.display = "none"; schedule(); });
   canvas.addEventListener("click", e => select(pick(e.offsetX, e.offsetY)));
 
   // ---------- info panel ----------
   const info = document.getElementById("info");
   function select(n) {
     selected = n || null;
-    if (!n) { info.style.display = "none"; draw(); return; }
-    const col = n.kind === "key" ? catColor(n) : "#9aa1b2";
+    if (!n) { info.style.display = "none"; schedule(); return; }
     const citing = n.citedBy.map(i => byId[i]);
     const cites = out.get(n.id).map(i => byId[i]).sort((a, b) => b.c - a.c);
+    const tags = n.kind === "key"
+      ? `<span class="tag" style="background:${PALETTES.method[n.method]}">${esc(n.method)}</span> <span class="tag" style="background:${PALETTES.model[n.model]}">${esc(n.model)}</span>`
+      : `<span class="tag" style="background:#9aa1b2">External reference</span>`;
     info.innerHTML = `
       <h2>${esc(n.title)}</h2>
-      <div class="meta">${n.kind === "key" ? `<span class="tag" style="background:${PALETTES.method[n.method]}">${esc(n.method)}</span> <span class="tag" style="background:${PALETTES.model[n.model]}">${esc(n.model)}</span>` : `<span class="tag" style="background:${col}">External reference</span>`}
-      ${n.year ? " · " + n.year : ""} ${n.doi ? ` · <a href="https://doi.org/${esc(n.doi)}" target="_blank">${esc(n.doi)}</a>` : ""}</div>
+      <div class="meta">${tags}${n.year ? " · " + n.year : ""} ${n.doi ? ` · <a href="https://doi.org/${esc(n.doi)}" target="_blank">${esc(n.doi)}</a>` : ""}</div>
       ${n.na ? `<div class="meta">Reference list was not accessible.</div>` : ""}
       <div class="meta"><b>Cited by ${citing.length}</b> reviewed paper${citing.length === 1 ? "" : "s"}</div>
       <ul>${citing.map(c => `<li data-id="${c.id}" style="color:${catColor(c)}">${esc(short(c.title, 90))}</li>`).join("")}</ul>
@@ -315,7 +363,7 @@
       <ul>${cites.slice(0, 40).map(c => `<li data-id="${c.id}" style="color:${c.kind === "key" ? catColor(c) : "#c8ccd6"}">${esc(short(c.title, 90))} <span style="color:#9aa1b2">(${c.c})</span></li>`).join("")}</ul>` : ""}`;
     info.style.display = "block";
     info.querySelectorAll("li").forEach(li => li.onclick = () => { const m = byId[+li.dataset.id]; select(m); centerOn(m); });
-    draw();
+    schedule();
   }
   function centerOn(n) {
     const k = Math.max(T.k, 1.2);
@@ -329,15 +377,15 @@
   function renderLegend() {
     const counts = {};
     keys.forEach(n => counts[cat(n)] = (counts[cat(n)] || 0) + 1);
-    const ext = nodes.filter(n => n.kind === "ext" && visible(n)).length;
+    const ext = visNodes.filter(n => n.kind === "ext").length;
     const order = Object.keys(COLORS).filter(m => counts[m]);
     legend.innerHTML = order.map(m =>
-      `<div class="item ${hiddenMethods.has(m) ? "off" : ""}" data-m="${m}"><span class="dot" style="background:${COLORS[m]}"></span>${m}<span class="n">${counts[m]}</span></div>`).join("") +
+      `<div class="item ${hidden.has(m) ? "off" : ""}" data-m="${m}"><span class="dot" style="background:${COLORS[m]}"></span>${m}<span class="n">${counts[m]}</span></div>`).join("") +
       `<div class="item" style="cursor:default"><span class="dot" style="background:${EXT_FILL};border:1px solid #6b7180"></span>External reference<span class="n">${ext}</span></div>` +
       `<div class="hint">${EXPORT ? "Node size = number of reviewed papers citing it" : "Click a class to hide it · size = times cited by our set"}</div>`;
     if (!EXPORT) legend.querySelectorAll(".item[data-m]").forEach(it => it.onclick = () => {
-      const m = it.dataset.m; hiddenMethods.has(m) ? hiddenMethods.delete(m) : hiddenMethods.add(m);
-      renderLegend(); draw();
+      const m = it.dataset.m; hidden.has(m) ? hidden.delete(m) : hidden.add(m);
+      refresh(); renderLegend();
     });
   }
 
@@ -347,25 +395,27 @@
     `${keys.length} reviewed papers · ${nExt.toLocaleString()} external references · ${links.length.toLocaleString()} citations`;
   const minEl = document.getElementById("min"), minV = document.getElementById("minv");
   minEl.value = minCite; minV.textContent = minCite;
-  minEl.oninput = () => { minCite = +minEl.value; minV.textContent = minCite; renderLegend(); draw(); };
-  document.getElementById("q").oninput = e => { query = e.target.value.trim().toLowerCase(); draw(); };
+  minEl.oninput = () => { minCite = +minEl.value; minV.textContent = minCite; refresh(); renderLegend(); };
+  document.getElementById("q").oninput = e => { query = e.target.value.trim().toLowerCase(); schedule(); };
   document.getElementById("lbl").checked = showLabels;
-  document.getElementById("lbl").onchange = e => { showLabels = e.target.checked; draw(); };
-  document.getElementById("arr").onchange = e => { showArrows = e.target.checked; draw(); };
+  document.getElementById("lbl").onchange = e => { showLabels = e.target.checked; schedule(); };
+  document.getElementById("arr").onchange = e => { showArrows = e.target.checked; schedule(); };
   document.getElementById("fit").onclick = () => fit();
   const modeEl = document.getElementById("mode");
   modeEl.value = mode;
-  modeEl.onchange = () => { mode = modeEl.value; COLORS = PALETTES[mode]; hiddenMethods.clear(); renderLegend(); select(selected); draw(); };
+  modeEl.onchange = () => { mode = modeEl.value; COLORS = PALETTES[mode]; hidden.clear(); refresh(); renderLegend(); select(selected); };
   document.getElementById("png").onclick = () => {
+    draw();
     const a = document.createElement("a");
     a.download = "citation-graph.png"; a.href = canvas.toDataURL("image/png"); a.click();
   };
   addEventListener("keydown", e => { if (e.key === "Escape") select(null); });
   addEventListener("resize", resize);
 
+  refresh();
   if (EXPORT) {
     document.body.classList.add("export");
-    const shown = nodes.filter(n => n.kind === "ext" && visible(n)).length;
+    const shown = visNodes.filter(n => n.kind === "ext").length;
     document.getElementById("exportSub").textContent =
       `${keys.length} reviewed papers (coloured by ${MODE_NAMES[mode]}) and ${shown.toLocaleString()} external references` +
       (minCite > 1 ? ` cited by at least ${minCite} of them` : "") + ` · arrows point from a paper to the work it cites`;
@@ -373,7 +423,13 @@
   renderLegend();
   resize();
   fit(EXPORT ? 30 : 60);
+  draw();
   if (EXPORT) document.title = "ready";
+  if (P.has("bench")) {   // ?bench : time 40 full redraws (for checking speed)
+    const t0 = performance.now();
+    for (let i = 0; i < 40; i++) { T = T.scale(i % 2 ? 1.02 : 1 / 1.02); draw(); }
+    document.title = "draw " + ((performance.now() - t0) / 40).toFixed(1) + " ms, load " + performance.now().toFixed(0) + " ms";
+  }
 })();
 </script>
 </body>

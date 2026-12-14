@@ -94,8 +94,9 @@ o zaman internet de gerekmez.
      İlk sürümde bu iki şey tek renkte birleşikti ve ABM kuralı önce geldiği için SEIR makaleleri görünmüyordu;
      Yiğit'in uyarısıyla ayrıldı.
    Her makalenin hangi sınıfa neden girdiği `methodology_assigned.csv` dosyasında.
-4. **Grafik çizildi.** `index.html`, D3.js kütüphanesiyle yerleşimi tarayıcıda hesaplayıp çiziyor.
-   Yerleşim her açılışta aynı çıkıyor.
+4. **Grafik çizildi.** Noktaların yeri D3.js'in kuvvet yerleşimiyle bir kez hesaplanıp (`layout.js`) veriye yazıldı;
+   `index.html` açılışta hesap yapmadan doğrudan çiziyor. Çizgiler ve noktalar renklerine göre toplu çiziliyor.
+   Ölçüm: açılış ~25 saniyeden ~0,8 saniyeye, her yeniden çizim 37 ms'den 8 ms'ye indi.
 5. **Rapor resimleri alındı.** `report/` klasöründe, 4800×3200 piksel.
 
 ## Sayılar
@@ -133,6 +134,7 @@ Tam liste: [`summary.md`](summary.md).
 | `data.js`, `graph.json` | Grafiğin verisi (noktalar ve oklar); `data.js` sayfanın kullandığı, `graph.json` aynısının düz hali. |
 | `lib/d3.v7.min.js` | D3.js kütüphanesi (ISC lisansı), internetsiz çalışsın diye klasörde. |
 | `build_graph.py` | Veriyi JSON ve Excel'den üreten betik. |
+| `layout.js`, `lib/layout-core.js` | Noktaların yerini bir kez hesaplayıp `data.js`'e yazan Node betiği ve sayfayla ortak yerleşim ayarları. |
 | `methodology_assigned.csv` | Her makalenin yöntemi ve neden o yönteme atandığı. |
 | `methodology_overrides.csv` | Elle yöntem düzeltmeleri. |
 | `summary.md` | Sayılar ve en çok atıf alanlar listesi. |
@@ -151,6 +153,8 @@ Tam liste: [`summary.md`](summary.md).
   pip install openpyxl
   python build_graph.py
   ```
+  Betik sonunda `node layout.js`'i kendisi çalıştırır (Node.js kurulu olmalı). Node yoksa sayfa yine çalışır,
+  ama yerleşimi her açılışta kendisi hesapladığı için yavaş açılır.
 - **Rapor resmini yeniden almak:** tarayıcıda `index.html?export=1&min=2` adresini aç ve ekran görüntüsü al
   (`min=1` tüm kaynaklar demek; `&color=model` eklersen hastalık modeline göre renklenir). Chrome ile tek komutta:
   ```
