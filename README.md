@@ -8,6 +8,21 @@ ve birbirine nasıl bağlandığını gösteriyor; rapordaki RQ1 tartışmasın�
 
 ![Atıf grafiği: en az iki makalemizin atıf yaptığı kaynaklar](report/citation_graph_shared_refs.png)
 
+## Ekip
+
+Atılım Üniversitesi, Yazılım Mühendisliği Bölümü, SE493 dersi, Grup 16. Çalışmamız:
+*A Systematic Mapping Study of Computational Approaches to Infectious Disease Spread Modeling and Simulation*.
+
+- Ayşe Kiday
+- Alp Eren Kul
+- Ece İzmir
+- Yaman Kemal Durukan
+- Yiğit Şevki Kaplan
+- Zeynep Ünal
+
+Literatür taraması, makalelerin seçimi ve kaynakçaların toplanması ekipçe yapıldı. Atıf grafiği fikri ve
+kuralları (renkli/gri noktalar, büyüklük, DOI ve başlıkla eşleştirme) Zeynep Ünal'ın önerisi.
+
 ## Grafik nasıl okunur
 
 | Öğe | Anlamı |
