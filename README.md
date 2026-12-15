@@ -3,7 +3,7 @@
 **Grafiği tarayıcıda aç: https://erenkul.github.io/se493-citation-graph/**
 
 Literatür taramamızdaki (enfeksiyon hastalıklarının yayılımının modellenmesi ve simülasyonu, 2020–2026)
-144 makalenin kimlere atıf yaptığını gösteren grafik. Makalelerimizin hangi temel çalışmalara dayandığını
+143 makalenin kimlere atıf yaptığını gösteren grafik. Makalelerimizin hangi temel çalışmalara dayandığını
 ve birbirine nasıl bağlandığını gösteriyor; rapordaki RQ1 tartışmasını desteklemek için hazırlandı.
 
 ![Atıf grafiği: en az iki makalemizin atıf yaptığı kaynaklar, yaklaşıma göre renkli](report/citation_graph_shared_refs.png)
@@ -27,38 +27,46 @@ kuralları (renkli/gri noktalar, büyüklük, DOI ve başlıkla eşleştirme) Ze
 
 | Öğe | Anlamı |
 |---|---|
-| Renkli nokta | İncelediğimiz 144 makaleden biri (`Group16_Cited_References.json` içindeki anahtarlar). Renk, seçilen sınıflandırma (aşağıda). |
+| Renkli nokta | İncelediğimiz 143 makaleden biri (`Group16_Eligible_References_DOI_only_title_DOI_pairs.json` içindeki anahtarlar). Renk, seçilen sınıflandırma (aşağıda). |
 | Gri, yarı saydam nokta | Makalelerimizin kaynakçasında geçen, ama bizim listemizde olmayan bir çalışma. |
 | Noktanın büyüklüğü | Bizim makalelerimizden kaçının o çalışmaya atıf yaptığı. Büyük nokta = çok atıf. |
 | Çizgi (ok) | Atıf yapan makaleden atıf yapılan çalışmaya doğru. Çizgi rengi atıf yapan makalenin rengi. |
 
-Sol üstteki **Colour by** kutusundan iki renklendirme seçilebilir. İkisi ayrı sorular: bir makale hem ajan tabanlı
-(ABM) hem SEIR olabilir. ABM modelin nasıl kurulduğunu (her insanı tek tek simüle etmek), SEIR ise hastalığın
-hangi aşamalarla modellendiğini (Susceptible → Exposed → Infectious → Recovered) anlatır.
+Sol üstteki **Colour by** kutusundan iki renklendirme seçilebilir. İkisi de ekibin yöntem sınıflandırmasından
+(`Literature method classification - Methods.csv`) geliyor. Bir makale birden fazla yöntem ailesinde olabilir
+(ör. hem ajan tabanlı, hem ağ tabanlı, hem SEIR); bir noktaya tıklayınca ayrıntı panelinde tüm aileleri ve
+alt yöntemleri yazıyor.
 
-**1. Modelling approach (yaklaşım)**
+**1. Modelling approach (ana yaklaşım)**
 
-| Renk | Yaklaşım | Makale sayısı |
-|---|---|---|
-| Yeşil | ABM / IBM (ajan tabanlı, birey tabanlı, çok ajanlı) | 111 |
-| Pembe | Digital Twin (dijital ikiz) | 10 |
-| Mor | Network-based (ağ tabanlı) | 10 |
-| Beyaz | Review / Survey (derleme) | 6 |
-| Mavi | ML / AI | 4 |
-| Sarı | Compartmental (denklem tabanlı SIR/SEIR ve benzeri) | 3 |
+Nokta tek renk olabildiği için makale, şu sırayla ilk girdiği ailenin rengini alıyor: Reviews, Digital twin,
+Individual-level (ABM / IBM), Network, Compartmental, diğerleri.
+
+| Renk | Aile | Bu renkte | Ailedeki tüm makaleler |
+|---|---|---|---|
+| Yeşil | Individual-level (ABM / IBM): ajan tabanlı, birey tabanlı, mikrosimülasyon | 112 | 124 |
+| Pembe | Digital twin (dijital ikiz) | 12 | 12 |
+| Beyaz | Reviews (derleme) | 10 | 10 |
+| Mor | Network (ağ tabanlı) | 5 | 52 |
+| Mavi | Machine learning & AI | 3 | 11 |
+| Sarı | Compartmental (SIR family) | 1 | 56 |
+
+Diğer aileler hiçbir makalenin ana rengi değil, hep yukarıdakilerle birlikte kullanılıyor:
+Other approaches 23, Statistical & stochastic 13, Optimisation & control 6, Cellular automata 3, Metapopulation 2.
 
 ABM'nin baskın olması beklenen bir sonuç: arama sorgularımız ajan tabanlı ve mekânsal modellere odaklıydı.
 
 **2. Epidemic model (hastalık modeli)**
 
+Ekip sınıflandırmasındaki Compartmental ailesinin alt yöntemlerinden: yapıda E (exposed) aşaması varsa SEIR ailesi,
+yoksa SIR ailesi. Hem SIR hem SEIR kullanan makale SEIR sayılıyor.
+
 | Renk | Hastalık modeli | Makale sayısı |
 |---|---|---|
-| Turuncu | SEIR ailesi (SEIR, SEIRS, SEIAR, SEIRD, SEIRV, SECIR…) | 40 |
-| Turkuaz | SIR ailesi (SIR, SIRS, SIRD, SIS) | 17 |
-| Beyaz | Diğer ya da belirtilmemiş | 87 |
-
-"Belirtilmemiş", başlıkta, anahtar kelimelerde, RQ1/RQ3 notlarında ve özette SIR/SEIR adının geçmediği anlamına gelir;
-makalenin tam metninde yine de böyle bir model kullanılıyor olabilir.
+| Turuncu | SEIR ailesi (SEIR, SEIR-extended, SEIRS, SEIRD, SEIRV, SEIAR, SECIR, SEIRDB, SLEIR…) | 36 |
+| Turkuaz | SIR ailesi (SI, SIS, SIR, SIRS, SIRD, SICARS) | 16 |
+| Sarı | Kompartmanlı, ama yapının adı tabloda yok | 4 |
+| Beyaz | Kompartmanlı model yok | 87 |
 
 ## Nasıl kullanılır
 
@@ -83,24 +91,22 @@ https://erenkul.github.io/se493-citation-graph/?focus=10.1371/journal.pcbi.10091
 
 ## Ne yapıldı
 
-1. **Veri okundu.** `Group16_Cited_References.json` dosyasında her anahtar bir makalemiz ("Başlık | DOI"),
-   değeri o makalenin kaynakça listesi. Excel dosyamızdan (`Group16_Literature_Review(2).xlsx`)
-   yıl, anahtar kelimeler ve RQ1 notu alındı.
+1. **Veri okundu.** `Group16_Eligible_References_DOI_only_title_DOI_pairs.json` dosyasında her anahtar bir makalemiz
+   ("Başlık | DOI"), değeri o makalenin kaynaklarından DOI'si olanlar. Anahtarlar tablodaki satır sırasında
+   (1. anahtar = 2. satır, son anahtar = 144. satır). Tablonun 145–188. satırları dahil değil; önceki sürümdeki
+   "Optimized explainable AI and digital twin for patient flow improvement in ICU…" bu yüzden çıktı.
+   Yıllar Excel dosyamızdan (`Group16_Literature_Review(2).xlsx`), o yoksa önceki `graph.json`'dan alınıyor.
 2. **Eşleştirme yapıldı.** Her kaynak önce DOI'ye göre, DOI tutmazsa başlığa göre aranıyor
    (büyük/küçük harf ve noktalama farkları yok sayılıyor).
    - Kaynak bizim makalelerimizden biriyse yeni nokta açılmıyor; ok o renkli makaleye bağlanıyor.
-     Böylece makalelerimizin birbirine yaptığı 85 atıf görünüyor.
+     Böylece makalelerimizin birbirine yaptığı 86 atıf görünüyor.
    - Birden fazla makalenin atıf yaptığı ortak bir kaynak tek bir gri nokta oluyor.
    - Bir makalenin kendine yaptığı atıflar (3 tane) çıkarıldı.
-3. **Renkler atandı.** JSON'da yöntem bilgisi yok; iki sınıflandırma anahtar kelime kurallarıyla yapıldı.
-   - *Yaklaşım:* başlık ve anahtar kelimeler, sonra Excel'deki RQ1 notu tarandı
-     (ör. "agent-based", "multi-agent" → ABM; "digital twin" → Digital Twin). İlk eşleşen kural kazanıyor.
-     Altı makale elle düzeltildi (`methodology_overrides.csv`).
-   - *Hastalık modeli:* başlık ve anahtar kelimeler, RQ1 notu, RQ3 notu ve özet sırayla tarandı;
-     SEIR ailesinden bir ad geçiyorsa SEIR, yoksa SIR ailesinden bir ad geçiyorsa SIR.
-     İlk sürümde bu iki şey tek renkte birleşikti ve ABM kuralı önce geldiği için SEIR makaleleri görünmüyordu;
-     Yiğit'in uyarısıyla ayrıldı.
-   Her makalenin hangi sınıfa neden girdiği `methodology_assigned.csv` dosyasında.
+3. **Renkler ekibin sınıflandırmasından alındı.** `Literature method classification - Methods.csv` her alt yöntem için
+   onu kullanan tablo satırlarını listeliyor; betik satır numarasını JSON'daki sıraya göre makaleye bağlıyor.
+   Betik, CSV'deki her satırın makale sayısının listeyle tuttuğunu ve toplam makale sayısının (143) JSON'la aynı
+   olduğunu kontrol ediyor; tutmazsa durur. Önceki sürümde renkler anahtar kelime kurallarıyla tahmin ediliyordu.
+   Her makalenin satır numarası, aileleri, alt yöntemleri, ana rengi ve hastalık modeli `methodology_assigned.csv` dosyasında.
 4. **Grafik çizildi.** Noktaların yeri D3.js'in kuvvet yerleşimiyle bir kez hesaplanıp (`layout.js`) veriye yazıldı;
    `index.html` açılışta hesap yapmadan doğrudan çiziyor. Çizgiler ve noktalar renklerine göre toplu çiziliyor.
    Ölçüm: açılış ~25 saniyeden ~0,8 saniyeye, her yeniden çizim 37 ms'den 8 ms'ye indi.
@@ -108,28 +114,30 @@ https://erenkul.github.io/se493-citation-graph/?focus=10.1371/journal.pcbi.10091
 
 ## Sayılar
 
-- İncelenen makale (renkli nokta): **144**. Bunlardan birinin kaynakçasına erişilemedi
-  ("Epidemic spreading on mixing group with face-to-face interaction"); grafikte kesik çizgili halkayla gösteriliyor.
-- Farklı dış kaynak (gri nokta): **3.752**. Bunlardan **545**'ine en az iki makalemiz atıf yapmış.
-- Atıf (ok): **5.149**. Bunların **85**'i makalelerimizin birbirine yaptığı atıflar.
+- İncelenen makale (renkli nokta): **143**. Bunlardan birinin ("Covid-19 Superspreading Events Network Analysis
+  from Agent-Based Model with Mobility Restriction") kaynakçasındaki hiçbir kaynağın DOI'si yok; grafikte ondan
+  çıkan ok yok ve kesik çizgili halkayla gösteriliyor.
+- Farklı dış kaynak (gri nokta): **3.642**. Bunlardan **530**'una en az iki makalemiz atıf yapmış.
+- Atıf (ok): **5.030**. Bunların **86**'sı makalelerimizin birbirine yaptığı atıflar.
 
 En çok atıf alan 10 kaynak (parantez içinde kaç makalemizin atıf yaptığı):
 
-1. Covasim: An agent-based model of COVID-19 dynamics and interventions (41)
-2. A contribution to the mathematical theory of epidemics (Kermack–McKendrick, 1927) (34)
+1. Covasim: An agent-based model of COVID-19 dynamics and interventions (42)
+2. A contribution to the mathematical theory of epidemics (Kermack–McKendrick, 1927) (33)
 3. Modelling disease outbreaks in realistic urban social networks (20)
 4. An agent-based model to evaluate the COVID-19 transmission risks in facilities (19)
 5. COVID-ABS: An agent-based model of COVID-19 epidemic… (19)
 6. OpenABM-Covid19: An agent-based model for non-pharmaceutical interventions… (18)
-7. The effect of travel restrictions on the spread of the 2019 novel coronavirus (COVID-19) outbreak (17)
+7. Modelling transmission and control of the COVID-19 pandemic in Australia (17)
 8. A stochastic agent-based model of the SARS-CoV-2 epidemic in France (16)
-9. Modelling transmission and control of the COVID-19 pandemic in Australia (16)
+9. The effect of travel restrictions on the spread of the 2019 novel coronavirus (COVID-19) outbreak (16)
 10. Epidemic processes in complex networks (15)
 
 Kendi listemizde en çok atıf alanlar: COMOKIT (7), Revealing COVID-19 transmission in Australia (6),
 Predicting the effects of COVID-19 related interventions in urban settings (5),
 Modeling and analysis of different scenarios… modified multi-agent systems (5),
-COVID-19 and SARS-CoV-2. Modeling the present, looking at the future (5).
+COVID-19 and SARS-CoV-2. Modeling the present, looking at the future (5),
+Scalable Epidemiological Workflows to Support COVID-19 Planning and Response (5).
 
 Tam liste: [`summary.md`](summary.md).
 
@@ -142,8 +150,9 @@ Tam liste: [`summary.md`](summary.md).
 | `lib/d3.v7.min.js` | D3.js kütüphanesi (ISC lisansı), internetsiz çalışsın diye klasörde. |
 | `build_graph.py` | Veriyi JSON ve Excel'den üreten betik. |
 | `layout.js`, `lib/layout-core.js` | Noktaların yerini bir kez hesaplayıp `data.js`'e yazan Node betiği ve sayfayla ortak yerleşim ayarları. |
-| `methodology_assigned.csv` | Her makalenin yöntemi ve neden o yönteme atandığı. |
-| `methodology_overrides.csv` | Elle yöntem düzeltmeleri. |
+| `Group16_Eligible_References_DOI_only_title_DOI_pairs.json` | Girdi: makalelerimiz ve DOI'si olan kaynakları. |
+| `Literature method classification - Methods.csv` | Girdi: ekibin yöntem sınıflandırması (tablonun Methods sekmesi). |
+| `methodology_assigned.csv` | Her makalenin satır numarası, yöntem aileleri, ana rengi ve hastalık modeli. |
 | `summary.md` | Sayılar ve en çok atıf alanlar listesi. |
 | `report/citation_graph_shared_refs.png` | Rapor için önerilen resim: yalnız en az iki makalemizin atıf yaptığı kaynaklar, yaklaşıma göre renkli. |
 | `report/citation_graph_shared_refs_epidemic_model.png` | Aynı resim, hastalık modeline (SIR/SEIR) göre renkli. |
@@ -151,13 +160,11 @@ Tam liste: [`summary.md`](summary.md).
 
 ## Değişiklik yapmak
 
-- **Bir makalenin rengi yanlışsa:** `methodology_overrides.csv` dosyasına `doi,yaklaşım,hastalık_modeli` satırı ekle
-  (geçerli adlar dosyanın başında yazıyor; değiştirmek istemediğin alanı boş bırak), sonra betiği çalıştır.
-- **Betiği çalıştırmak:** `build_graph.py`, `Group16_Cited_References.json` ve
-  `Group16_Literature_Review(2).xlsx` dosyalarını bir üst klasörde arar; bu iki dosya repoda değil,
-  SE493 klasörümüzde.
+- **Bir makalenin rengi yanlışsa:** ekibin sınıflandırma tablosunda (Methods sekmesi) düzelt, sekmeyi CSV olarak
+  indirip `Literature method classification - Methods.csv` dosyasının yerine koy, sonra betiği çalıştır.
+- **Betiği çalıştırmak:** `build_graph.py` iki girdiyi de bu klasörde arar. Excel dosyası
+  (`Group16_Literature_Review(2).xlsx`, bir üst klasörde) yalnız yıllar için; yoksa önceki yıllar korunur.
   ```
-  pip install openpyxl
   python build_graph.py
   ```
   Betik sonunda `node layout.js`'i kendisi çalıştırır (Node.js kurulu olmalı). Node yoksa sayfa yine çalışır,
@@ -170,8 +177,11 @@ Tam liste: [`summary.md`](summary.md).
 
 ## Sınırlar
 
-- Renkler anahtar kelime kurallarıyla atandı, makalelerin tam metni okunmadı. Her sınıflandırmada bir makale tek
-  sınıfa giriyor (ör. hem ağ hem ajan tabanlı bir model "ABM" sayılır); yanlış görülen olursa düzeltme dosyasına eklenebilir.
+- Bir nokta tek renk: birden fazla aileye giren makale (ör. hem ağ hem ajan tabanlı) sıradaki ilk ailenin rengini
+  alır. Tüm aileler ayrıntı panelinde ve `methodology_assigned.csv` dosyasında.
+- CSV satır numaraları JSON'daki sıraya göre makalelere bağlanıyor. JSON'un sırası tablodan farklı olursa renkler
+  kayar; betik yalnız makale sayısını kontrol edebiliyor.
+- Yalnız DOI'si olan kaynaklar var; DOI'siz kaynaklar (kitaplar, raporlar, bazı eski makaleler) grafikte yok.
 - Grafik yalnız JSON'daki kaynakçalara dayanıyor; kaynakçası eksik çekilmiş bir makalenin atıfları da eksik görünür.
 - Başlık eşleştirmesi yalnız yeterince uzun başlıklarda yapılıyor (kısa, genel başlıklar yanlışlıkla birleşmesin diye).
   DOI'si farklı yazılmış ve başlığı çok kısa olan aynı kaynak iki ayrı nokta olarak kalabilir.

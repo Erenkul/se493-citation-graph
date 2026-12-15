@@ -285,7 +285,7 @@
       }
     }
 
-    // coloured nodes (144) one by one
+    // coloured (reviewed) nodes one by one
     for (const n of visNodes) {
       if (n.kind !== "key") continue;
       const on = (!nb && !query) || (nb && nb.has(n.id)) || matches(n);
@@ -394,7 +394,8 @@
     info.innerHTML = `<button class="close" aria-label="Close">×</button>
       <h2>${esc(n.title)}</h2>
       <div class="meta">${tags}${n.year ? " · " + n.year : ""} ${n.doi ? ` · <a href="https://doi.org/${esc(n.doi)}" target="_blank">${esc(n.doi)}</a>` : ""}</div>
-      ${n.na ? `<div class="meta">Reference list was not accessible.</div>` : ""}
+      ${n.methods ? `<div class="meta">Methods (team classification): ${Object.entries(n.methods).map(([f, s]) => esc(f + (s.length ? ": " + s.join(", ") : ""))).join(" · ")}</div>` : ""}
+      ${n.na ? `<div class="meta">None of its references has a DOI, so none are shown.</div>` : ""}
       <div class="meta"><b>Cited by ${citing.length}</b> reviewed paper${citing.length === 1 ? "" : "s"}</div>
       <ul>${citing.map(c => `<li data-id="${c.id}" style="color:${catColor(c)}">${esc(short(c.title, 90))}</li>`).join("")}</ul>
       ${n.kind === "key" ? `<div class="meta" style="margin-top:10px"><b>Cites ${cites.length}</b> references (most-cited first)</div>

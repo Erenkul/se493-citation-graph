@@ -1,15 +1,18 @@
 """Build the citation graph data for the Group 16 literature review.
 
-Inputs (one folder up):
-  Group16_Cited_References.json      key  = "Title | DOI" of a reviewed paper,
-                                     value = list of "Title | DOI" it cites
-  Group16_Literature_Review(2).xlsx  year, keywords and RQ1 text per paper
-  methodology_overrides.csv          optional, "doi,methodology" lines to fix a class by hand
+Inputs (this folder):
+  Group16_Eligible_References_DOI_only_title_DOI_pairs.json
+      key = "Title | DOI" of a reviewed paper, in sheet order (key 1 = sheet row 2),
+      value = list of "Title | DOI" it cites (only references with a DOI)
+  Literature method classification - Methods.csv
+      the team's method classification: family, sub-method and the sheet rows that use it
+  Group16_Literature_Review(2).xlsx (one folder up, optional)
+      publication year per paper; without it the years of the last graph.json are kept
 
 Outputs (this folder):
   data.js                  window.CITATION_DATA for index.html (works from file://)
   graph.json               the same graph as plain JSON
-  methodology_assigned.csv the class given to each reviewed paper and why
+  methodology_assigned.csv the classes of each reviewed paper
   summary.md               numbers and most-cited lists for the report
 
 Run:  python build_graph.py
@@ -22,42 +25,30 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-JSON_IN = ROOT / "Group16_Cited_References.json"
+JSON_IN = HERE / "Group16_Eligible_References_DOI_only_title_DOI_pairs.json"
+METHODS_IN = HERE / "Literature method classification - Methods.csv"
 XLSX_IN = ROOT / "Group16_Literature_Review(2).xlsx"
-OVERRIDES = HERE / "methodology_overrides.csv"
 
-# Order matters: the first class whose pattern matches wins.
-CLASSES = [
-    ("Digital Twin", r"digital twin"),
-    ("ABM / IBM", r"agent[- ]based|multi[- ]agent|individual[- ]based|agent model|agent simulation|"
-                  r"\bagents?\b|\babm\b|microsimulation|individual-level"),
-    ("Network-based", r"network|simplicial|graph|percolation|hypergraph"),
-    ("Compartmental", r"\bseir|\bseiar|\bseird|\bseirv|\bseqi|\bseaird|\bsecir|susceptible[- ]exposed|"
-                      r"\bsir\b|\bsird\b|\bsis\b|\bsirs\b|susceptible[- ]infect|compartment|metapopulation|"
-                      r"markov|differential equation|mckendrick|\bpde\b|cellular automat|kermack"),
-    ("ML / AI", r"machine learning|deep learning|neural|reinforcement learning|artificial intelligence|"
-                r"\bai\b|ai-|gaussian process|xgboost|\bpinn\b|lstm|emulat"),
-]
-REVIEW = r"\breview\b|\bsurvey\b|mapping study"
+# A paper is in every family it uses; its colour is the first of these it is in.
+MAIN_ORDER = ["Reviews", "Digital twin", "Individual-level (ABM / IBM)", "Network", "Compartmental (SIR family)",
+              "Metapopulation", "Cellular automata", "Machine learning & AI", "Statistical & stochastic",
+              "Optimisation & control", "Other approaches"]
 COLORS = {
-    "ABM / IBM": "#4ade80",
-    "Digital Twin": "#f472b6",
-    "Network-based": "#a78bfa",
-    "Compartmental": "#facc15",
-    "ML / AI": "#60a5fa",
-    "Review / Survey": "#e2e8f0",
-    "Other / Hybrid": "#f87171",
+    "Individual-level (ABM / IBM)": "#4ade80",
+    "Digital twin": "#f472b6",
+    "Network": "#a78bfa",
+    "Compartmental (SIR family)": "#facc15",
+    "Machine learning & AI": "#60a5fa",
+    "Reviews": "#e2e8f0",
+    "Metapopulation": "#fb7185",
+    "Cellular automata": "#2dd4bf",
+    "Statistical & stochastic": "#fdba74",
+    "Optimisation & control": "#94a3b8",
+    "Other approaches": "#f87171",
 }
-
-
-# Second axis, independent of the approach: the disease states the model uses.
-# An agent-based model can also be an SEIR model, so this is read on its own.
-MODELS = [
-    ("SEIR family", r"\bseir\w*|\bseiar|\bseird|\bseirv|\bsecir|\bseqi\w*|\bseaird|susceptible[- ,]+exposed|"
-                    r"exposed[- ,]+infectious|\bexposed\b.{0,40}\binfect"),
-    ("SIR family", r"\bsir\b|\bsird\b|\bsirs\b|\bsis\b|susceptible[- ,]+infect"),
-]
-MODEL_COLORS = {"SEIR family": "#fb923c", "SIR family": "#22d3ee", "Other / not stated": "#e2e8f0"}
+COMPARTMENTAL = "Compartmental (SIR family)"
+MODEL_COLORS = {"SEIR family": "#fb923c", "SIR family": "#22d3ee", "Compartmental, unnamed": "#facc15",
+                "No compartmental model": "#e2e8f0"}
 
 
 def norm_doi(s):
@@ -80,55 +71,57 @@ def split_entry(entry):
     return title.strip(), norm_doi(doi)
 
 
-def read_excel():
-    """DOI -> (year, keywords, rq1, rq3, abstract)."""
-    try:
-        import openpyxl
-    except ImportError:
-        print("openpyxl missing: years and keywords are skipped (pip install openpyxl)")
-        return {}
-    wb = openpyxl.load_workbook(XLSX_IN, data_only=True, read_only=True)
-    ws = wb.worksheets[0]
+def read_years():
+    """DOI or "t:" + title -> year: from the Excel if it is there, else from the last graph.json."""
     out = {}
-    for i, row in enumerate(ws.iter_rows(values_only=True)):
-        if i == 0 or not row or not row[3]:
-            continue
-        doi = norm_doi(row[7] or "")
-        year = int(row[4]) if isinstance(row[4], (int, float)) else None
-        out[doi] = (year, str(row[5] or ""), str(row[10] or ""), str(row[12] or ""), str(row[6] or ""))
-        out["t:" + norm_title(str(row[3]))] = out[doi]
+    if XLSX_IN.exists():
+        import openpyxl
+        wb = openpyxl.load_workbook(XLSX_IN, data_only=True, read_only=True)
+        for i, row in enumerate(wb.worksheets[0].iter_rows(values_only=True)):
+            if i and row and row[3] and isinstance(row[4], (int, float)):
+                out[norm_doi(row[7] or "")] = out["t:" + norm_title(str(row[3]))] = int(row[4])
+    elif (HERE / "graph.json").exists():
+        for n in json.loads((HERE / "graph.json").read_text(encoding="utf-8"))["nodes"]:
+            if n["kind"] == "key" and n.get("year"):
+                out[n["doi"]] = out["t:" + norm_title(n["title"])] = n["year"]
     return out
 
 
-def classify_model(title, keywords, rq1, rq3, abstract):
-    for name, pat in MODELS:
-        for text, where in ((title + " ; " + keywords, "title/keywords"), (rq1, "RQ1 note"), (rq3, "RQ3 note"),
-                            (abstract, "abstract")):
-            m = re.search(pat, text, re.I)
-            if m:
-                return name, f"{where}: '{m.group(0)}'"
-    return "Other / not stated", "no SIR/SEIR wording found"
+def read_methods():
+    """Sheet row -> {family: [sub-methods]}, in the order of the Methods tab."""
+    rows = list(csv.reader(METHODS_IN.open(encoding="utf-8-sig")))
+    start = next(i for i, r in enumerate(rows) if r[:2] == ["General title", "Sub-method"])
+    out = defaultdict(dict)
+    for r in rows[start + 1:]:
+        if not r or not r[0]:
+            continue
+        sheet_rows = [int(x) for x in re.findall(r"\d+", r[6])]
+        assert int(r[2]) == len(sheet_rows), f"paper count does not match the row list: {r[:3]}"
+        for x in sheet_rows:
+            subs = out[x].setdefault(r[0], [])
+            if r[1] != "(whole family)":
+                subs.append(r[1])
+    unique = int(next(r[1] for r in rows if r[0] == "Unique papers"))
+    return out, unique
 
 
-def classify(title, keywords, rq1):
-    if re.search(REVIEW, title, re.I):
-        return "Review / Survey", "title says review/survey"
-    for text, where in ((title + " ; " + keywords, "title/keywords"), (rq1, "RQ1 note")):
-        for name, pat in CLASSES:
-            m = re.search(pat, text, re.I)
-            if m:
-                return name, f"{where}: '{m.group(0)}'"
-    return "Other / Hybrid", "no pattern matched"
+def epidemic_model(methods):
+    """SEIR family if any compartmental structure has an E (exposed) stage, else SIR family."""
+    subs = methods.get(COMPARTMENTAL)
+    if subs is None:
+        return "No compartmental model"
+    named = [s for s in subs if s != "Compartmental-unnamed"]
+    if any("E" in s.split("-")[0] for s in named):
+        return "SEIR family"
+    return "SIR family" if named else "Compartmental, unnamed"
 
 
 def main():
     raw = json.loads(JSON_IN.read_text(encoding="utf-8"))
-    excel = read_excel()
-    overrides = {}
-    if OVERRIDES.exists():
-        for row in csv.reader(OVERRIDES.open(encoding="utf-8")):
-            if len(row) >= 2 and row[0].strip() and not row[0].startswith("#"):
-                overrides[norm_doi(row[0])] = [c.strip() for c in row[1:]]
+    years = read_years()
+    methods, unique = read_methods()
+    # the Methods tab names papers by sheet row; the JSON keys are in sheet order from row 2
+    assert len(raw) == unique, f"{len(raw)} papers in the JSON but the Methods tab counts {unique}"
 
     nodes, by_doi, by_title = [], {}, {}
 
@@ -153,23 +146,22 @@ def main():
     # 1) every key is a coloured node (match key-to-key duplicates too)
     key_ids = {}
     assigned = []
-    for key in raw:
+    for sheet_row, key in enumerate(raw, start=2):
         title, doi = split_entry(key)
         if find(title, doi) is not None:
             key_ids[key] = find(title, doi)
             continue
-        year, kw, rq1, rq3, abstract = (excel.get(doi) or excel.get("t:" + norm_title(title))
-                                         or (None, "", "", "", ""))
-        method, why = classify(title, kw, rq1)
-        model, mwhy = classify_model(title, kw, rq1, rq3, abstract)
-        ov = overrides.get(doi, [])
-        if len(ov) >= 1 and ov[0]:
-            method, why = ov[0], "manual override"
-        if len(ov) >= 2 and ov[1]:
-            model, mwhy = ov[1], "manual override"
+        m = methods[sheet_row]
+        assert m, f"sheet row {sheet_row} ({title}) has no method in the Methods tab"
+        method = next(f for f in MAIN_ORDER if f in m)
+        assert method in COLORS, f"no colour for {method}"
+        model = epidemic_model(m)
+        year = years.get(doi) or years.get("t:" + norm_title(title))
         key_ids[key] = add({"title": title, "doi": doi, "kind": "key", "method": method, "model": model,
-                            "year": year, "refs": 0, "na": not isinstance(raw[key], list)})
-        assigned.append((doi, title, method, why, model, mwhy, year))
+                            "methods": m, "row": sheet_row, "year": year, "refs": 0,
+                            "na": not raw[key]})
+        all_methods = "; ".join(f + (": " + ", ".join(s) if s else "") for f, s in m.items())
+        assigned.append((sheet_row, doi, title, method, all_methods, model, year))
 
     # 2) references: link to an existing key or to one shared gray node
     edges = set()
@@ -209,8 +201,8 @@ def main():
 
     with (HERE / "methodology_assigned.csv").open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
-        w.writerow(["doi", "title", "methodology", "reason", "epidemic_model", "model_reason", "year"])
-        w.writerows(sorted(assigned, key=lambda r: (r[2], r[1])))
+        w.writerow(["sheet_row", "doi", "title", "main_approach", "all_methods", "epidemic_model", "year"])
+        w.writerows(assigned)
 
     keys = [n for n in nodes if n["kind"] == "key"]
     ext = [n for n in nodes if n["kind"] == "ext"]
@@ -223,16 +215,22 @@ def main():
         "# Citation graph: numbers",
         "",
         f"- Reviewed papers (coloured nodes): {len(keys)}",
-        f"- Of these, references not accessible: {sum(1 for n in keys if n['na'])}",
+        f"- Of these, with no reference that has a DOI: {sum(1 for n in keys if n['na'])}",
         f"- Distinct external references (gray nodes): {len(ext)}",
         f"- External references cited by 2 or more reviewed papers: {sum(1 for n in ext if n['c'] >= 2)}",
         f"- Citation edges: {len(edges)} (self-citations dropped: {self_cites})",
         f"- Edges between two reviewed papers: {len(k2k)}",
         "",
-        "## Reviewed papers by methodology",
+        "## Reviewed papers by main approach (colour; first family in the order Reviews, Digital twin, ABM / IBM, Network, ...)",
         "",
     ]
     lines += [f"- {m}: {c}" for m, c in sorted(counts.items(), key=lambda x: -x[1])]
+    fcounts = defaultdict(int)
+    for n in keys:
+        for f in n["methods"]:
+            fcounts[f] += 1
+    lines += ["", "## Reviewed papers per method family (a paper counts in every family it uses)", ""]
+    lines += [f"- {f}: {fcounts[f]}" for f in MAIN_ORDER if fcounts[f]]
     lines += ["", "## Reviewed papers by epidemic model (independent of the approach above)", ""]
     lines += [f"- {m}: {c}" for m, c in sorted(mcounts.items(), key=lambda x: -x[1])]
     lines += ["", "## Most-cited references (by reviewed papers in our set)", "",
