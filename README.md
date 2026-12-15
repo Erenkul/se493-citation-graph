@@ -6,7 +6,7 @@ Literatür taramamızdaki (enfeksiyon hastalıklarının yayılımının modelle
 143 makalenin kimlere atıf yaptığını gösteren grafik. Makalelerimizin hangi temel çalışmalara dayandığını
 ve birbirine nasıl bağlandığını gösteriyor; rapordaki RQ1 tartışmasını desteklemek için hazırlandı.
 
-![Atıf grafiği: en az iki makalemizin atıf yaptığı kaynaklar, yaklaşıma göre renkli](report/citation_graph_shared_refs.png)
+![Atıf grafiği: en az iki makalemizin atıf yaptığı kaynaklar, yöntem ailesine göre renkli](report/citation_graph_shared_refs.png)
 
 ## Ekip
 
@@ -27,46 +27,34 @@ kuralları (renkli/gri noktalar, büyüklük, DOI ve başlıkla eşleştirme) Ze
 
 | Öğe | Anlamı |
 |---|---|
-| Renkli nokta | İncelediğimiz 143 makaleden biri (`Group16_Eligible_References_DOI_only_title_DOI_pairs.json` içindeki anahtarlar). Renk, seçilen sınıflandırma (aşağıda). |
+| Renkli nokta | İncelediğimiz 143 makaleden biri (`Group16_Eligible_References_DOI_only_title_DOI_pairs.json` içindeki anahtarlar). Dilimler, makalenin yöntem aileleri (aşağıda). |
 | Gri, yarı saydam nokta | Makalelerimizin kaynakçasında geçen, ama bizim listemizde olmayan bir çalışma. |
 | Noktanın büyüklüğü | Bizim makalelerimizden kaçının o çalışmaya atıf yaptığı. Büyük nokta = çok atıf. |
-| Çizgi (ok) | Atıf yapan makaleden atıf yapılan çalışmaya doğru. Çizgi rengi atıf yapan makalenin rengi. |
+| Çizgi (ok) | Atıf yapan makaleden atıf yapılan çalışmaya doğru. Çizgi rengi atıf yapan makalenin ilk ailesinin rengi. |
 
-Sol üstteki **Colour by** kutusundan iki renklendirme seçilebilir. İkisi de ekibin yöntem sınıflandırmasından
-(`Literature method classification - Methods.csv`) geliyor. Bir makale birden fazla yöntem ailesinde olabilir
-(ör. hem ajan tabanlı, hem ağ tabanlı, hem SEIR); bir noktaya tıklayınca ayrıntı panelinde tüm aileleri ve
-alt yöntemleri yazıyor.
+Renkler ekibin yöntem sınıflandırmasından (`Literature method classification - Methods.csv`, tablonun Methods sekmesi).
+Bir makale kullandığı her yöntem ailesinde sayılıyor, aileler örtüşüyor (ör. hem ajan tabanlı, hem ağ tabanlı, hem SEIR).
+Bu yüzden her renkli nokta, makalenin girdiği her aile için bir dilime bölünüyor. Bir noktaya tıklayınca ayrıntı
+panelinde aileleri ve alt yöntemleri (ör. Network: Multilayer) yazıyor.
 
-**1. Modelling approach (ana yaklaşım)**
+| Renk | Aile | Makale sayısı |
+|---|---|---|
+| Yeşil | Individual-level (ABM / IBM): ajan tabanlı, birey tabanlı, mikrosimülasyon | 124 |
+| Sarı | Compartmental (SIR family): SIR, SEIR ve benzeri | 56 |
+| Mor | Network (ağ tabanlı) | 52 |
+| Kahverengi | Metapopulation | 2 |
+| Turkuaz | Cellular automata | 3 |
+| Pembe | Digital twin (dijital ikiz) | 12 |
+| Mavi | Machine learning & AI | 11 |
+| Turuncu | Statistical & stochastic | 13 |
+| Gri | Optimisation & control | 6 |
+| Kırmızı | Other approaches | 23 |
+| Beyaz | Reviews (derleme) | 10 |
 
-Nokta tek renk olabildiği için makale, şu sırayla ilk girdiği ailenin rengini alıyor: Reviews, Digital twin,
-Individual-level (ABM / IBM), Network, Compartmental, diğerleri.
-
-| Renk | Aile | Bu renkte | Ailedeki tüm makaleler |
-|---|---|---|---|
-| Yeşil | Individual-level (ABM / IBM): ajan tabanlı, birey tabanlı, mikrosimülasyon | 112 | 124 |
-| Pembe | Digital twin (dijital ikiz) | 12 | 12 |
-| Beyaz | Reviews (derleme) | 10 | 10 |
-| Mor | Network (ağ tabanlı) | 5 | 52 |
-| Mavi | Machine learning & AI | 3 | 11 |
-| Sarı | Compartmental (SIR family) | 1 | 56 |
-
-Diğer aileler hiçbir makalenin ana rengi değil, hep yukarıdakilerle birlikte kullanılıyor:
-Other approaches 23, Statistical & stochastic 13, Optimisation & control 6, Cellular automata 3, Metapopulation 2.
+Bir çizginin ve etiketin tek bir rengi olabildiği için onlar makalenin ilk girdiği ailenin renginde, şu sırayla:
+Reviews, Digital twin, Individual-level (ABM / IBM), Network, Compartmental, diğerleri.
 
 ABM'nin baskın olması beklenen bir sonuç: arama sorgularımız ajan tabanlı ve mekânsal modellere odaklıydı.
-
-**2. Epidemic model (hastalık modeli)**
-
-Ekip sınıflandırmasındaki Compartmental ailesinin alt yöntemlerinden: yapıda E (exposed) aşaması varsa SEIR ailesi,
-yoksa SIR ailesi. Hem SIR hem SEIR kullanan makale SEIR sayılıyor.
-
-| Renk | Hastalık modeli | Makale sayısı |
-|---|---|---|
-| Turuncu | SEIR ailesi (SEIR, SEIR-extended, SEIRS, SEIRD, SEIRV, SEIAR, SECIR, SEIRDB, SLEIR…) | 36 |
-| Turkuaz | SIR ailesi (SI, SIS, SIR, SIRS, SIRD, SICARS) | 16 |
-| Sarı | Kompartmanlı, ama yapının adı tabloda yok | 4 |
-| Beyaz | Kompartmanlı model yok | 87 |
 
 ## Nasıl kullanılır
 
@@ -79,11 +67,11 @@ o zaman internet de gerekmez.
   Listedeki bir makaleye tıklayınca grafik oraya gider. `Esc` kapatır.
 - Arama kutusu: başlık ya da DOI ile arar (ör. `covasim`).
 - Sürgü: az atıf alan gri noktaları gizler. 2 yapınca grafik sadeleşir.
-- Sağ alttaki renk listesi: bir yönteme tıklayınca o renk gizlenir.
+- Sağ alttaki renk listesi: bir aileye tıklayınca o ailenin dilimleri gizlenir; bütün aileleri gizlenen makale kaybolur.
 - **PNG** düğmesi: ekrandaki görüntüyü resim olarak indirir.
 
 **Telefonda:** iki parmakla yakınlaş, tek parmakla kaydır, bir noktaya dokun. Ayrıntılar alttan açılan panelde,
-× ile kapanır. Renk seçimi, sürgü ve düğmeler üstteki **Filters** düğmesinin, renk listesi alttaki **Legend**
+× ile kapanır. Sürgü ve düğmeler üstteki **Filters** düğmesinin, renk listesi alttaki **Legend**
 düğmesinin arkasında. Telefonda grafik, en az iki makalemizin atıf yaptığı kaynaklarla (daha sade) açılır.
 
 **Bir makaleye link vermek:** adresin sonuna `?focus=` ve DOI ekle; sayfa o makale seçili açılır. Örnek:
@@ -106,7 +94,7 @@ https://erenkul.github.io/se493-citation-graph/?focus=10.1371/journal.pcbi.10091
    onu kullanan tablo satırlarını listeliyor; betik satır numarasını JSON'daki sıraya göre makaleye bağlıyor.
    Betik, CSV'deki her satırın makale sayısının listeyle tuttuğunu ve toplam makale sayısının (143) JSON'la aynı
    olduğunu kontrol ediyor; tutmazsa durur. Önceki sürümde renkler anahtar kelime kurallarıyla tahmin ediliyordu.
-   Her makalenin satır numarası, aileleri, alt yöntemleri, ana rengi ve hastalık modeli `methodology_assigned.csv` dosyasında.
+   Her makalenin satır numarası, aileleri ve alt yöntemleri `methodology_assigned.csv` dosyasında.
 4. **Grafik çizildi.** Noktaların yeri D3.js'in kuvvet yerleşimiyle bir kez hesaplanıp (`layout.js`) veriye yazıldı;
    `index.html` açılışta hesap yapmadan doğrudan çiziyor. Çizgiler ve noktalar renklerine göre toplu çiziliyor.
    Ölçüm: açılış ~25 saniyeden ~0,8 saniyeye, her yeniden çizim 37 ms'den 8 ms'ye indi.
@@ -152,10 +140,9 @@ Tam liste: [`summary.md`](summary.md).
 | `layout.js`, `lib/layout-core.js` | Noktaların yerini bir kez hesaplayıp `data.js`'e yazan Node betiği ve sayfayla ortak yerleşim ayarları. |
 | `Group16_Eligible_References_DOI_only_title_DOI_pairs.json` | Girdi: makalelerimiz ve DOI'si olan kaynakları. |
 | `Literature method classification - Methods.csv` | Girdi: ekibin yöntem sınıflandırması (tablonun Methods sekmesi). |
-| `methodology_assigned.csv` | Her makalenin satır numarası, yöntem aileleri, ana rengi ve hastalık modeli. |
+| `methodology_assigned.csv` | Her makalenin satır numarası, yöntem aileleri ve alt yöntemleri. |
 | `summary.md` | Sayılar ve en çok atıf alanlar listesi. |
-| `report/citation_graph_shared_refs.png` | Rapor için önerilen resim: yalnız en az iki makalemizin atıf yaptığı kaynaklar, yaklaşıma göre renkli. |
-| `report/citation_graph_shared_refs_epidemic_model.png` | Aynı resim, hastalık modeline (SIR/SEIR) göre renkli. |
+| `report/citation_graph_shared_refs.png` | Rapor için önerilen resim: yalnız en az iki makalemizin atıf yaptığı kaynaklar. |
 | `report/citation_graph_all.png` | Tüm kaynaklarla resim. |
 
 ## Değişiklik yapmak
@@ -170,15 +157,14 @@ Tam liste: [`summary.md`](summary.md).
   Betik sonunda `node layout.js`'i kendisi çalıştırır (Node.js kurulu olmalı). Node yoksa sayfa yine çalışır,
   ama yerleşimi her açılışta kendisi hesapladığı için yavaş açılır.
 - **Rapor resmini yeniden almak:** tarayıcıda `index.html?export=1&min=2` adresini aç ve ekran görüntüsü al
-  (`min=1` tüm kaynaklar demek; `&color=model` eklersen hastalık modeline göre renklenir). Chrome ile tek komutta:
+  (`min=1` tüm kaynaklar demek). Chrome ile tek komutta:
   ```
   chrome --headless=new --force-device-scale-factor=2 --window-size=2400,1600 --virtual-time-budget=60000 --screenshot=graf.png "https://erenkul.github.io/se493-citation-graph/?export=1&min=2"
   ```
 
 ## Sınırlar
 
-- Bir nokta tek renk: birden fazla aileye giren makale (ör. hem ağ hem ajan tabanlı) sıradaki ilk ailenin rengini
-  alır. Tüm aileler ayrıntı panelinde ve `methodology_assigned.csv` dosyasında.
+- Dilimler eşit: bir makalenin hangi yönteme ne kadar dayandığını değil, yalnız hangi ailelerde olduğunu gösteriyor.
 - CSV satır numaraları JSON'daki sıraya göre makalelere bağlanıyor. JSON'un sırası tablodan farklı olursa renkler
   kayar; betik yalnız makale sayısını kontrol edebiliyor.
 - Yalnız DOI'si olan kaynaklar var; DOI'siz kaynaklar (kitaplar, raporlar, bazı eski makaleler) grafikte yok.

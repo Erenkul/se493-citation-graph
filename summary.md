@@ -7,35 +7,19 @@
 - Citation edges: 5030 (self-citations dropped: 3)
 - Edges between two reviewed papers: 86
 
-## Reviewed papers by main approach (colour; first family in the order Reviews, Digital twin, ABM / IBM, Network, ...)
-
-- Individual-level (ABM / IBM): 112
-- Digital twin: 12
-- Reviews: 10
-- Network: 5
-- Machine learning & AI: 3
-- Compartmental (SIR family): 1
-
 ## Reviewed papers per method family (a paper counts in every family it uses)
 
-- Reviews: 10
-- Digital twin: 12
 - Individual-level (ABM / IBM): 124
-- Network: 52
 - Compartmental (SIR family): 56
+- Network: 52
 - Metapopulation: 2
 - Cellular automata: 3
+- Digital twin: 12
 - Machine learning & AI: 11
 - Statistical & stochastic: 13
 - Optimisation & control: 6
 - Other approaches: 23
-
-## Reviewed papers by epidemic model (independent of the approach above)
-
-- No compartmental model: 87
-- SEIR family: 36
-- SIR family: 16
-- Compartmental, unnamed: 4
+- Reviews: 10
 
 ## Most-cited references (by reviewed papers in our set)
 

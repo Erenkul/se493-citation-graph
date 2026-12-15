@@ -61,7 +61,7 @@
     #top { left:8px; right:8px; top:8px; width:auto; padding:10px 12px; }
     #top h1 { font-size:15px; }
     #top .sub { font-size:11.5px; margin:2px 0 8px; }
-    #top input[type=search], #mode { font-size:16px !important; }
+    #top input[type=search] { font-size:16px !important; }
     #top .more { display:none; }
     #top.open .more { display:block; }
     #filtersToggle { display:inline-block; }
@@ -94,11 +94,6 @@
   <div class="sub" id="stats"></div>
   <input type="search" id="q" placeholder="Search title or DOI…">
   <div class="more">
-  <div class="row"><span style="white-space:nowrap">Colour by</span>
-    <select id="mode" style="flex:1;min-width:0;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:#0f1219;color:var(--text);font:inherit">
-      <option value="method">Approach (ABM, digital twin…)</option>
-      <option value="model">Epidemic model (SIR, SEIR)</option>
-    </select></div>
   <div class="row">Gray refs cited by ≥ <input type="range" id="min" min="1" max="10" value="1"><b id="minv">1</b></div>
   <div class="row">
     <label><input type="checkbox" id="lbl" checked> Labels</label>
@@ -132,13 +127,12 @@
   const out = new Map(nodes.map(n => [n.id, []]));
   links.forEach(l => out.get(l.source).push(l.target));
 
-  // two independent colourings: the modelling approach, or the epidemic model (an ABM can also be SEIR)
-  const PALETTES = { method: D.colors, model: D.modelColors };
-  const MODE_NAMES = { method: "modelling approach", model: "epidemic model (SIR / SEIR)" };
-  let mode = P.get("color") === "model" ? "model" : "method";
-  let COLORS = PALETTES[mode];
-  const cat = n => n[mode];
-  const catColor = n => COLORS[cat(n)];
+  // the team's method families: a paper's dot has one slice per family it uses (they overlap);
+  // its links, label and list entries take one colour: its main family, or its first family not hidden
+  const COLORS = D.colors;
+  keys.forEach(n => { n.fams = Object.keys(COLORS).filter(f => f in n.methods); });
+  const shownFams = n => n.fams.filter(f => !hidden.has(f));
+  const catColor = n => COLORS[hidden.has(n.method) ? shownFams(n)[0] : n.method] || "#9aa1b2";
 
   // ---------- positions: precomputed by layout.js; otherwise lay out here (slower) ----------
   const precomputed = nodes.every(n => typeof n.x === "number");
@@ -163,8 +157,8 @@
   // visibility and the label list change only with the filters, so they are worked out here, not per frame
   function refresh() {
     for (const n of nodes) {
-      n.vis = n.kind === "key" ? !hidden.has(cat(n))
-        : n.c >= minCite && n.citedBy.some(s => !hidden.has(cat(byId[s])));
+      n.vis = n.kind === "key" ? shownFams(n).length > 0
+        : n.c >= minCite && n.citedBy.some(s => shownFams(byId[s]).length > 0);
     }
     visNodes = nodes.filter(n => n.vis);
     visLinks = links.filter(l => l.source.vis && l.target.vis);
@@ -290,8 +284,13 @@
       if (n.kind !== "key") continue;
       const on = (!nb && !query) || (nb && nb.has(n.id)) || matches(n);
       ctx.globalAlpha = on ? 1 : (nb ? 0.12 : 0.15);
-      ctx.beginPath(); ctx.arc(n.x, n.y, RR(n), 0, 2 * Math.PI);
-      ctx.fillStyle = catColor(n); ctx.fill();
+      const f = shownFams(n), r = RR(n), step = 2 * Math.PI / f.length;
+      f.forEach((m, i) => {
+        ctx.beginPath(); ctx.moveTo(n.x, n.y);
+        ctx.arc(n.x, n.y, r, i * step - Math.PI / 2, (i + 1) * step - Math.PI / 2);
+        ctx.fillStyle = COLORS[m]; ctx.fill();
+      });
+      ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
       ctx.lineWidth = 1.2 * lw; ctx.strokeStyle = "rgba(11,13,18,.9)"; ctx.stroke();
       if (n.na) { ctx.setLineDash([2, 2]); ctx.strokeStyle = "#fff"; ctx.stroke(); ctx.setLineDash([]); }
       if (n === focus || matches(n)) { ctx.lineWidth = 2.2 * lw; ctx.strokeStyle = "#fff"; ctx.stroke(); }
@@ -372,7 +371,7 @@
         tip.style.display = "block";
         tip.style.left = Math.min(ev.clientX + 14, innerWidth - 380) + "px";
         tip.style.top = (ev.clientY + 14) + "px";
-        tip.innerHTML = `<b>${esc(n.title)}</b><div class="c">${n.kind === "key" ? esc(n.method) + " · " + esc(n.model) + (n.year ? " · " + n.year : "") : "External reference"} · cited by ${n.c} reviewed paper${n.c === 1 ? "" : "s"}${n.kind === "key" ? " · cites " + n.refs : ""}</div>`;
+        tip.innerHTML = `<b>${esc(n.title)}</b><div class="c">${n.kind === "key" ? esc(n.fams.join(", ")) + (n.year ? " · " + n.year : "") : "External reference"} · cited by ${n.c} reviewed paper${n.c === 1 ? "" : "s"}${n.kind === "key" ? " · cites " + n.refs : ""}</div>`;
       } else tip.style.display = "none";
     });
   });
@@ -389,12 +388,11 @@
     const citing = n.citedBy.map(i => byId[i]);
     const cites = out.get(n.id).map(i => byId[i]).sort((a, b) => b.c - a.c);
     const tags = n.kind === "key"
-      ? `<span class="tag" style="background:${PALETTES.method[n.method]}">${esc(n.method)}</span> <span class="tag" style="background:${PALETTES.model[n.model]}">${esc(n.model)}</span>`
+      ? n.fams.map(f => `<span class="tag" style="background:${COLORS[f]}">${esc(f + (n.methods[f].length ? ": " + n.methods[f].join(", ") : ""))}</span>`).join(" ")
       : `<span class="tag" style="background:#9aa1b2">External reference</span>`;
     info.innerHTML = `<button class="close" aria-label="Close">×</button>
       <h2>${esc(n.title)}</h2>
       <div class="meta">${tags}${n.year ? " · " + n.year : ""} ${n.doi ? ` · <a href="https://doi.org/${esc(n.doi)}" target="_blank">${esc(n.doi)}</a>` : ""}</div>
-      ${n.methods ? `<div class="meta">Methods (team classification): ${Object.entries(n.methods).map(([f, s]) => esc(f + (s.length ? ": " + s.join(", ") : ""))).join(" · ")}</div>` : ""}
       ${n.na ? `<div class="meta">None of its references has a DOI, so none are shown.</div>` : ""}
       <div class="meta"><b>Cited by ${citing.length}</b> reviewed paper${citing.length === 1 ? "" : "s"}</div>
       <ul>${citing.map(c => `<li data-id="${c.id}" style="color:${catColor(c)}">${esc(short(c.title, 90))}</li>`).join("")}</ul>
@@ -428,13 +426,13 @@
   };
   function renderLegend() {
     const counts = {};
-    keys.forEach(n => counts[cat(n)] = (counts[cat(n)] || 0) + 1);
+    keys.forEach(n => n.fams.forEach(f => counts[f] = (counts[f] || 0) + 1));
     const ext = visNodes.filter(n => n.kind === "ext").length;
     const order = Object.keys(COLORS).filter(m => counts[m]);
     legend.innerHTML = order.map(m =>
       `<div class="item ${hidden.has(m) ? "off" : ""}" data-m="${m}"><span class="dot" style="background:${COLORS[m]}"></span>${m}<span class="n">${counts[m]}</span></div>`).join("") +
       `<div class="item" style="cursor:default"><span class="dot" style="background:${EXT_FILL};border:1px solid #6b7180"></span>External reference<span class="n">${ext}</span></div>` +
-      `<div class="hint">${EXPORT ? "Node size = number of reviewed papers citing it" : "Click a class to hide it · size = times cited by our set"}</div>`;
+      `<div class="hint">${EXPORT ? "A dot has one slice per method family · size = number of reviewed papers citing it" : "A paper counts in every family it uses · click a family to hide it · size = times cited by our set"}</div>`;
     if (!EXPORT) legend.querySelectorAll(".item[data-m]").forEach(it => it.onclick = () => {
       const m = it.dataset.m; hidden.has(m) ? hidden.delete(m) : hidden.add(m);
       refresh(); renderLegend();
@@ -453,9 +451,6 @@
   document.getElementById("lbl").onchange = e => { showLabels = e.target.checked; schedule(); };
   document.getElementById("arr").onchange = e => { showArrows = e.target.checked; schedule(); };
   document.getElementById("fit").onclick = () => fit();
-  const modeEl = document.getElementById("mode");
-  modeEl.value = mode;
-  modeEl.onchange = () => { mode = modeEl.value; COLORS = PALETTES[mode]; hidden.clear(); refresh(); renderLegend(); select(selected); };
   document.getElementById("png").onclick = () => {
     draw();
     const a = document.createElement("a");
@@ -469,7 +464,7 @@
     document.body.classList.add("export");
     const shown = visNodes.filter(n => n.kind === "ext").length;
     document.getElementById("exportSub").textContent =
-      `${keys.length} reviewed papers (coloured by ${MODE_NAMES[mode]}) and ${shown.toLocaleString()} external references` +
+      `${keys.length} reviewed papers (coloured by method family) and ${shown.toLocaleString()} external references` +
       (minCite > 1 ? ` cited by at least ${minCite} of them` : "") + ` · arrows point from a paper to the work it cites`;
   }
   renderLegend();

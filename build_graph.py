@@ -12,7 +12,7 @@ Inputs (this folder):
 Outputs (this folder):
   data.js                  window.CITATION_DATA for index.html (works from file://)
   graph.json               the same graph as plain JSON
-  methodology_assigned.csv the classes of each reviewed paper
+  methodology_assigned.csv the method families and sub-methods of each reviewed paper
   summary.md               numbers and most-cited lists for the report
 
 Run:  python build_graph.py
@@ -29,26 +29,24 @@ JSON_IN = HERE / "Group16_Eligible_References_DOI_only_title_DOI_pairs.json"
 METHODS_IN = HERE / "Literature method classification - Methods.csv"
 XLSX_IN = ROOT / "Group16_Literature_Review(2).xlsx"
 
-# A paper is in every family it uses; its colour is the first of these it is in.
+# The team's method families, in the order of the Methods tab. A paper is in every family it uses:
+# its dot shows one slice per family; its links and label take the colour of the first family of MAIN_ORDER it is in.
+COLORS = {
+    "Individual-level (ABM / IBM)": "#4ade80",
+    "Compartmental (SIR family)": "#facc15",
+    "Network": "#a78bfa",
+    "Metapopulation": "#b45309",
+    "Cellular automata": "#2dd4bf",
+    "Digital twin": "#f472b6",
+    "Machine learning & AI": "#60a5fa",
+    "Statistical & stochastic": "#fb923c",
+    "Optimisation & control": "#94a3b8",
+    "Other approaches": "#f87171",
+    "Reviews": "#e2e8f0",
+}
 MAIN_ORDER = ["Reviews", "Digital twin", "Individual-level (ABM / IBM)", "Network", "Compartmental (SIR family)",
               "Metapopulation", "Cellular automata", "Machine learning & AI", "Statistical & stochastic",
               "Optimisation & control", "Other approaches"]
-COLORS = {
-    "Individual-level (ABM / IBM)": "#4ade80",
-    "Digital twin": "#f472b6",
-    "Network": "#a78bfa",
-    "Compartmental (SIR family)": "#facc15",
-    "Machine learning & AI": "#60a5fa",
-    "Reviews": "#e2e8f0",
-    "Metapopulation": "#fb7185",
-    "Cellular automata": "#2dd4bf",
-    "Statistical & stochastic": "#fdba74",
-    "Optimisation & control": "#94a3b8",
-    "Other approaches": "#f87171",
-}
-COMPARTMENTAL = "Compartmental (SIR family)"
-MODEL_COLORS = {"SEIR family": "#fb923c", "SIR family": "#22d3ee", "Compartmental, unnamed": "#facc15",
-                "No compartmental model": "#e2e8f0"}
 
 
 def norm_doi(s):
@@ -105,17 +103,6 @@ def read_methods():
     return out, unique
 
 
-def epidemic_model(methods):
-    """SEIR family if any compartmental structure has an E (exposed) stage, else SIR family."""
-    subs = methods.get(COMPARTMENTAL)
-    if subs is None:
-        return "No compartmental model"
-    named = [s for s in subs if s != "Compartmental-unnamed"]
-    if any("E" in s.split("-")[0] for s in named):
-        return "SEIR family"
-    return "SIR family" if named else "Compartmental, unnamed"
-
-
 def main():
     raw = json.loads(JSON_IN.read_text(encoding="utf-8"))
     years = read_years()
@@ -153,15 +140,14 @@ def main():
             continue
         m = methods[sheet_row]
         assert m, f"sheet row {sheet_row} ({title}) has no method in the Methods tab"
+        assert all(f in COLORS for f in m), f"a family of sheet row {sheet_row} has no colour: {list(m)}"
         method = next(f for f in MAIN_ORDER if f in m)
-        assert method in COLORS, f"no colour for {method}"
-        model = epidemic_model(m)
         year = years.get(doi) or years.get("t:" + norm_title(title))
-        key_ids[key] = add({"title": title, "doi": doi, "kind": "key", "method": method, "model": model,
+        key_ids[key] = add({"title": title, "doi": doi, "kind": "key", "method": method,
                             "methods": m, "row": sheet_row, "year": year, "refs": 0,
                             "na": not raw[key]})
         all_methods = "; ".join(f + (": " + ", ".join(s) if s else "") for f, s in m.items())
-        assigned.append((sheet_row, doi, title, method, all_methods, model, year))
+        assigned.append((sheet_row, doi, title, all_methods, year))
 
     # 2) references: link to an existing key or to one shared gray node
     edges = set()
@@ -191,7 +177,6 @@ def main():
 
     data = {
         "colors": COLORS,
-        "modelColors": MODEL_COLORS,
         "nodes": nodes,
         "links": [{"source": s, "target": t} for s, t in sorted(edges)],
     }
@@ -201,16 +186,16 @@ def main():
 
     with (HERE / "methodology_assigned.csv").open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
-        w.writerow(["sheet_row", "doi", "title", "main_approach", "all_methods", "epidemic_model", "year"])
+        w.writerow(["sheet_row", "doi", "title", "methods", "year"])
         w.writerows(assigned)
 
     keys = [n for n in nodes if n["kind"] == "key"]
     ext = [n for n in nodes if n["kind"] == "ext"]
     k2k = [(s, t) for s, t in edges if nodes[t]["kind"] == "key"]
-    counts, mcounts = defaultdict(int), defaultdict(int)
+    fcounts = defaultdict(int)
     for n in keys:
-        counts[n["method"]] += 1
-        mcounts[n["model"]] += 1
+        for f in n["methods"]:
+            fcounts[f] += 1
     lines = [
         "# Citation graph: numbers",
         "",
@@ -221,18 +206,10 @@ def main():
         f"- Citation edges: {len(edges)} (self-citations dropped: {self_cites})",
         f"- Edges between two reviewed papers: {len(k2k)}",
         "",
-        "## Reviewed papers by main approach (colour; first family in the order Reviews, Digital twin, ABM / IBM, Network, ...)",
+        "## Reviewed papers per method family (a paper counts in every family it uses)",
         "",
     ]
-    lines += [f"- {m}: {c}" for m, c in sorted(counts.items(), key=lambda x: -x[1])]
-    fcounts = defaultdict(int)
-    for n in keys:
-        for f in n["methods"]:
-            fcounts[f] += 1
-    lines += ["", "## Reviewed papers per method family (a paper counts in every family it uses)", ""]
-    lines += [f"- {f}: {fcounts[f]}" for f in MAIN_ORDER if fcounts[f]]
-    lines += ["", "## Reviewed papers by epidemic model (independent of the approach above)", ""]
-    lines += [f"- {m}: {c}" for m, c in sorted(mcounts.items(), key=lambda x: -x[1])]
+    lines += [f"- {f}: {fcounts[f]}" for f in COLORS if fcounts[f]]
     lines += ["", "## Most-cited references (by reviewed papers in our set)", "",
               "| # | Times cited | Reference | DOI | In our set |", "|---|---|---|---|---|"]
     top = sorted(nodes, key=lambda n: -n["c"])[:20]
@@ -244,8 +221,7 @@ def main():
             lines.append(f"- ({n['c']}) {n['title']}")
     (HERE / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"keys {len(keys)}, external {len(ext)}, edges {len(edges)}, key->key {len(k2k)}, self {self_cites}")
-    print(dict(counts))
-    print(dict(mcounts))
+    print(dict(fcounts))
 
     # node positions are computed once here so the page draws at once (needs Node.js)
     import shutil
